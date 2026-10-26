@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "rooms": {
+    "servers": [
+      "wss://dannify-relay.onrender.com/ws"
+    ]
+  },
+  "signed_at": 1792971164
+}
