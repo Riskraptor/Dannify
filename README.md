@@ -10,6 +10,10 @@ This branch is served by the Render static site `dannify-live`
 - `control/live.json` (+ `.dsig`): the owner's control file, signed with the
   control key by the owner's site, which asks for a build after each change.
 - `support-live.json` (+ `.dsig`): the Support page's details.
+- `lyrics.json` (+ `.dsig`): the lyrics the owner approved, signed with the
+  control key (kind `lyrics`) by the owner's site, which asks for a build
+  after each approval or taking back. Not committed here: each build takes
+  the newest of the site's feed and the one served now.
 - `v.json`: the version of each, so a copy can tell in one tiny request
   whether anything changed. Not signed: it only says when to look.
 
