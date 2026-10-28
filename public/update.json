@@ -1,0 +1,68 @@
+{
+  "version": "5.0.0",
+  "tag": "v5.0.0",
+  "published": "2026-10-28T19:36:28Z",
+  "expires": 1798400188,
+  "notes": "Dannify 5.0: rooms with a real chat, your music on your other devices, and a Dannify that keeps going on any connection, with the screen off or the app put away.\n\n## What's new\n- Rooms have a real chat: reply to a message (or swipe it), change or take it back within a minute, send stickers of Dannify's own, pictures and files, and see what was said while your connection dropped.\n- The room's admin decides what everyone may do (play and pause, add songs, chat, send pictures, invite), can name co-admins, and the room carries on with a co-admin if the admin goes.\n- Music paused too long in a room is mentioned, then ended, while the room and its chat stay.\n- Play on your other devices: add your phone and your computer to each other once, then choose where the music plays and control it from either, with its lyrics, its volume and your keyboard's keys.\n- Room invites open Dannify straight away, on Android and on a computer, with a page for anyone who does not have it yet.\n- A new website: dannify-app.vercel.app, with downloads for every device and a live status page.\n- Lyrics light up as you hear them, even on Bluetooth headphones.\n- On Android: songs keep saving, updates keep downloading and rooms stay open with Dannify out of sight; room messages arrive as a conversation you can answer from the notification; pictures and files you save go to your Pictures and Downloads.\n\n## Fixed\n- Saving songs on Android no longer fails or hangs the moment Dannify leaves the screen.\n- Searches, songs and updates hold on through a weak or dropping network (mobile data especially).\n- A rare crash on Android when music was started from a headset or the notification with Dannify closed.\n- Dannify starts faster after an update, and updates are found even when GitHub is unreachable.\n- In rooms: messages sent quickly are no longer lost, long chats stay smooth, the newest message stays in sight when the keyboard opens, and the send button is clear.\n- On an artist's page on a phone, the play button no longer covers the download progress.\n- Errors are told to Dannify by themselves, without anything about you, so they get fixed (Settings > About can turn this off).\n",
+  "page": "https://github.com/Riskraptor/Dannify/releases/tag/v5.0.0",
+  "mirrors": [
+    "https://github.com/Riskraptor/Dannify/releases/download/v5.0.0/"
+  ],
+  "files": [
+    {
+      "name": "Dannify-Setup-5.0.0.exe",
+      "size": 23980881,
+      "sha256": "b9c3b97d12dcf4df8aa95adf22c171f76b087e95bb39370f5c351ed39129cd0d"
+    },
+    {
+      "name": "Dannify-Setup-5.0.0.exe.dsig",
+      "size": 130,
+      "sha256": "c4d8e5bb7359c9fa73b8a3e0e73c5638337c03203acb03d226b2ae97887f10b7"
+    },
+    {
+      "name": "package-5.0.0.json",
+      "size": 115683,
+      "sha256": "0e579ee89a03a220ccf47af6864d08866861d018e9b1659a1273ec6f3fac3bad"
+    },
+    {
+      "name": "package-5.0.0.json.dsig",
+      "size": 130,
+      "sha256": "a9dc4df485ddb96b05134aa0f0efed7bf1919ad7748f7ad97203d28c2667437f"
+    },
+    {
+      "name": "package-5.0.0.zip",
+      "size": 28485946,
+      "sha256": "e1a9334b6f9ee3744d35cf766c0f78fcf6ae2074c073d59462d5158123bfa94d"
+    },
+    {
+      "name": "linux-dannify_5.0.0_amd64.deb",
+      "size": 18519940,
+      "sha256": "5e3904d293fd8b09e27b4f37d592b92d7a8599824592603d1fffe4ecc3fc856d"
+    },
+    {
+      "name": "android-Dannify-5.0.0-arm64.apk",
+      "size": 29412067,
+      "sha256": "fc9628afb29c80fab2a90eb894bf3317f73f7d2e51a2a9856829d583ab8cda24"
+    },
+    {
+      "name": "android-Dannify-5.0.0-x86_64.apk",
+      "size": 29907605,
+      "sha256": "5572f1705afa09e7122e34116a5782c76cfaab2c3974f3142924acbcfce381fd"
+    },
+    {
+      "name": "linux-dannify_5.0.0_amd64.deb.dsig",
+      "size": 130,
+      "sha256": "c1f2a5e412ea8c0bb70ec00c5c57649dbc637ef3990c477a9b0b82a180c9805c"
+    },
+    {
+      "name": "android-Dannify-5.0.0-arm64.apk.dsig",
+      "size": 130,
+      "sha256": "5c5efb41b121a0b551b8937e16c7269c5328f5b972b2d9766b3647ff1b94200d"
+    },
+    {
+      "name": "android-Dannify-5.0.0-x86_64.apk.dsig",
+      "size": 130,
+      "sha256": "fe556fa0351181baabbeed412a061022b84fa6b5dbc442f547eb39e32f67685f"
+    }
+  ]
+}
