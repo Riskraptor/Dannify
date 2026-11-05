@@ -1,108 +1,70 @@
 {
-  "version": "5.0.0",
-  "tag": "v5.0.0",
-  "published": "2026-10-28T19:36:28Z",
-  "expires": 1798400188,
-  "notes": "Dannify 5.0: rooms with a real chat, your music on your other devices, and a Dannify that keeps going on any connection, with the screen off or the app put away.\n\n## What's new\n- Rooms have a real chat: reply to a message (or swipe it), change or take it back within a minute, send stickers of Dannify's own, pictures and files, and see what was said while your connection dropped.\n- The room's admin decides what everyone may do (play and pause, add songs, chat, send pictures, invite), can name co-admins, and the room carries on with a co-admin if the admin goes.\n- Music paused too long in a room is mentioned, then ended, while the room and its chat stay.\n- Play on your other devices: add your phone and your computer to each other once, then choose where the music plays and control it from either, with its lyrics, its volume and your keyboard's keys.\n- Room invites open Dannify straight away, on Android and on a computer, with a page for anyone who does not have it yet.\n- A new website: dannify-app.vercel.app, with downloads for every device and a live status page.\n- Lyrics light up as you hear them, even on Bluetooth headphones.\n- On Android: songs keep saving, updates keep downloading and rooms stay open with Dannify out of sight; room messages arrive as a conversation you can answer from the notification; pictures and files you save go to your Pictures and Downloads.\n\n## Fixed\n- Saving songs on Android no longer fails or hangs the moment Dannify leaves the screen.\n- Searches, songs and updates hold on through a weak or dropping network (mobile data especially).\n- A rare crash on Android when music was started from a headset or the notification with Dannify closed.\n- Dannify starts faster after an update, and updates are found even when GitHub is unreachable.\n- In rooms: messages sent quickly are no longer lost, long chats stay smooth, the newest message stays in sight when the keyboard opens, and the send button is clear.\n- On an artist's page on a phone, the play button no longer covers the download progress.\n- Errors are told to Dannify by themselves, without anything about you, so they get fixed (Settings > About can turn this off).\n",
-  "page": "https://github.com/Riskraptor/Dannify/releases/tag/v5.0.0",
+  "version": "5.1.0",
+  "tag": "v5.1.0",
+  "published": "2026-11-05T02:06:15Z",
+  "expires": 1799028375,
+  "notes": "Dannify 5.1: your devices stay in touch, music starts sooner and rides out a bad connection, and the phone app no longer goes black.\n\n## What's new\n\n- **Your devices stay in touch.** They see each other within seconds of coming online, and no longer flicker in and out of the list. Removing a device reaches it even if it was off.\n- **Your devices is a clean page,** with Manage devices taking you straight to it. A paused song can be moved to another device too.\n- **Faster everywhere.** Home opens at once, songs start sooner, the next song is ready before it is needed, and search shows songs first.\n- **Lighter on memory.** Dannify holds less while you use it and gives back what it no longer needs, with nothing taken away.\n- **Music that rides out a change of network.** Moving between Wi-Fi and mobile data, or coming back from no connection at all, picks up by itself within seconds.\n- **Stories wait for you.** Your week, month and year open still and play only when you press Play. Reading one leaves the song you are hearing alone.\n- **Private chats in rooms,** from People, with Sent and Delivered, and Try again when something could not go.\n- **Answer from the notification** on a computer as well as on a phone.\n- **Settings say less,** with buttons a thumb can press.\n\n## Fixed\n\n- On phones, the screen could stay black after the app was opened over itself, while the music played on.\n- Pressing a notification on Windows could do nothing.\n- Next could spin for ever on a song that could not start.\n- A stalled song now picks up exactly where it stopped, and a pause stays a pause when the connection returns.\n- The first tap on the bottom bar after opening could light the tab without going there.\n- Long chats no longer lose older messages or jump as you scroll, and tapping Send keeps the keyboard up.\n- A room's chats and its co-admins come back after a restart of the service behind it.\n",
+  "page": "https://github.com/Riskraptor/Dannify/releases/tag/v5.1.0",
   "mirrors": [
-    "https://github.com/Riskraptor/Dannify/releases/download/v5.0.0/"
+    "https://dannify.kavangi.co.ke/dl/v5.1.0/",
+    "https://dannify-app.vercel.app/dl/v5.1.0/",
+    "https://github.com/Riskraptor/Dannify/releases/download/v5.1.0/"
   ],
   "files": [
     {
-      "name": "Dannify-Setup-5.0.0.exe",
-      "size": 23980881,
-      "sha256": "b9c3b97d12dcf4df8aa95adf22c171f76b087e95bb39370f5c351ed39129cd0d"
+      "name": "Dannify-Setup-5.1.0.exe",
+      "size": 24076736,
+      "sha256": "ceea0cd12e9b2caac575e49efcbc9fe4ca44b9d458fac0084efbae798ebd3004"
     },
     {
-      "name": "Dannify-Setup-5.0.0.exe.dsig",
+      "name": "Dannify-Setup-5.1.0.exe.dsig",
       "size": 130,
-      "sha256": "c4d8e5bb7359c9fa73b8a3e0e73c5638337c03203acb03d226b2ae97887f10b7"
+      "sha256": "49caef6bb95e9f7f9ea3fa023604bd5ad7aac5fc97f987fb78f90b592ea5cce9"
     },
     {
-      "name": "package-5.0.0.json",
+      "name": "package-5.1.0.json",
       "size": 115683,
-      "sha256": "0e579ee89a03a220ccf47af6864d08866861d018e9b1659a1273ec6f3fac3bad"
+      "sha256": "7cd50cdf5cd4cb0f9073c0a1c60018de67e3d669e5e911f9581e0beea3b03516"
     },
     {
-      "name": "package-5.0.0.json.dsig",
+      "name": "package-5.1.0.json.dsig",
       "size": 130,
-      "sha256": "a9dc4df485ddb96b05134aa0f0efed7bf1919ad7748f7ad97203d28c2667437f"
+      "sha256": "c84d729934cd5f31e66b8604be1fbf1edda7da59376864fc48bbf28feb83ada0"
     },
     {
-      "name": "package-5.0.0.zip",
-      "size": 28485946,
-      "sha256": "e1a9334b6f9ee3744d35cf766c0f78fcf6ae2074c073d59462d5158123bfa94d"
+      "name": "package-5.1.0.zip",
+      "size": 28582195,
+      "sha256": "21f971698ed08e3bc8e21c656e4bede7ea39e6127e17116707e581196e83e7d8"
     },
     {
-      "name": "linux-dannify_5.0.0_amd64.deb",
-      "size": 18519940,
-      "sha256": "5e3904d293fd8b09e27b4f37d592b92d7a8599824592603d1fffe4ecc3fc856d"
+      "name": "linux-dannify_5.1.0_amd64.deb",
+      "size": 18564496,
+      "sha256": "552a45d10202b974483a79a4ebcb1a4b1d968dd205973a97f7f21273d6d030f6"
     },
     {
-      "name": "android-Dannify-5.0.0-arm64.apk",
-      "size": 29412067,
-      "sha256": "fc9628afb29c80fab2a90eb894bf3317f73f7d2e51a2a9856829d583ab8cda24"
+      "name": "android-Dannify-5.1.0-arm64.apk",
+      "size": 29534947,
+      "sha256": "fe818f270de00cce74cd9ee1aadf1f97d712e86172481635ba1dd1c77edf60d6"
     },
     {
-      "name": "android-Dannify-5.0.0-x86_64.apk",
-      "size": 29907605,
-      "sha256": "5572f1705afa09e7122e34116a5782c76cfaab2c3974f3142924acbcfce381fd"
+      "name": "android-Dannify-5.1.0-x86_64.apk",
+      "size": 30030485,
+      "sha256": "58dda14b27a9f0d36ed8fc1dce917fa54aba25a634d06b84996de2315556dde6"
     },
     {
-      "name": "linux-dannify_5.0.0_amd64.deb.dsig",
+      "name": "linux-dannify_5.1.0_amd64.deb.dsig",
       "size": 130,
-      "sha256": "c1f2a5e412ea8c0bb70ec00c5c57649dbc637ef3990c477a9b0b82a180c9805c"
+      "sha256": "7e9f4a013b6a69cd48baa0febc47f91cb83b652e6522cd145cf5aee92f85768a"
     },
     {
-      "name": "android-Dannify-5.0.0-arm64.apk.dsig",
+      "name": "android-Dannify-5.1.0-arm64.apk.dsig",
       "size": 130,
-      "sha256": "5c5efb41b121a0b551b8937e16c7269c5328f5b972b2d9766b3647ff1b94200d"
+      "sha256": "532f229b21a80009900e042db909312d7cd413e4504428dc1205ca92738ce371"
     },
     {
-      "name": "android-Dannify-5.0.0-x86_64.apk.dsig",
+      "name": "android-Dannify-5.1.0-x86_64.apk.dsig",
       "size": 130,
-      "sha256": "fe556fa0351181baabbeed412a061022b84fa6b5dbc442f547eb39e32f67685f"
-    },
-    {
-      "name": "macos-Dannify-5.0.0-arm64.zip",
-      "size": 28478736,
-      "sha256": "28111a2c8e49221993f7fafc504141aaa44814665776c6cacf59198f388ac4c1"
-    },
-    {
-      "name": "macos-Dannify-5.0.0-arm64.zip.dsig",
-      "size": 130,
-      "sha256": "58e0272fa64e6ecba083b3409e150868d86df4c67e95a60c9a7e09f809bc0f8e"
-    },
-    {
-      "name": "macos-Dannify-5.0.0-arm64.dmg",
-      "size": 31383430,
-      "sha256": "c81db231cc3fe68688bb2107a1d562673e7e39b2d13e0a875c9d65a01e504b3c"
-    },
-    {
-      "name": "macos-Dannify-5.0.0-arm64.dmg.dsig",
-      "size": 130,
-      "sha256": "96cbd22baefdc08b982d9449589246bfddc98c172ae338d2fe7419bdf783ec91"
-    },
-    {
-      "name": "macos-Dannify-5.0.0-x64.zip",
-      "size": 29166177,
-      "sha256": "aa8fe9ea8990b913a7b7102e21fdaff8ba3708131b38919d64e5b087ac72f411"
-    },
-    {
-      "name": "macos-Dannify-5.0.0-x64.zip.dsig",
-      "size": 130,
-      "sha256": "eaefcd14d3a1703807eee78a3ca6d18c5f94791d0db780417d2f9af47ab6be2b"
-    },
-    {
-      "name": "macos-Dannify-5.0.0-x64.dmg",
-      "size": 32316733,
-      "sha256": "1dbd48a1d3ea782c4027f2ba0d54deb4cd6794cc8ff29e452aa61c1255c7541e"
-    },
-    {
-      "name": "macos-Dannify-5.0.0-x64.dmg.dsig",
-      "size": 130,
-      "sha256": "51d272f6d88002bb7346ea9ad1d32f5d3a9be6aa4306185ca273d08421640f9a"
+      "sha256": "b72521b566bb39944cdd918278de55ce2ab43807520791f6cffa0baa5c9b8458"
     }
   ]
 }
