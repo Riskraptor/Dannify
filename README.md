@@ -18,13 +18,13 @@ headphones' buttons playing along.
 
 ## What it does
 
-- **Play anything, at once.** Search the YouTube Music catalogue and play
+- **Play anything, at once.** Search millions of songs and play
   anything in about a third of a second. Search opens on the charts and top
   artists where you are, what is newly out, and moods and genres.
 - **Paste a link.** A Spotify song, album, playlist or artist opens on a page
   of its own, ready to play, save, or keep as a playlist of yours in one
-  click. YouTube and YouTube Music links open too, and a Spotify podcast
-  opens the same show on YouTube Music.
+  click. Other music links open too, and a Spotify podcast opens the same
+  show in Dannify.
 - **Keep what you love.** Saved songs live in your library with their
   artwork, tags and lyrics, and play without a connection.
 - **Lyrics that follow the song**, lighting up word by word. Click the line

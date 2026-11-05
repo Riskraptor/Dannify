@@ -4,6 +4,73 @@ What changed in each release of Dannify. The newest is at the top. Every
 release, with its downloads, is on the [releases
 page](https://github.com/Riskraptor/Dannify/releases).
 
+## 5.1.0
+
+Your devices that stay in touch, music that starts sooner and rides out a bad
+connection, and a phone app that no longer goes black.
+
+- **Your devices stay in touch.** They see each other within seconds of coming
+  online, and no longer flicker in and out of the list. Removing a device
+  reaches it even if it was off.
+- **Your devices is a clean page,** with Manage devices taking you straight to
+  it. A paused song can be moved to another device too.
+- **Faster everywhere.** Home opens at once, songs start sooner, the next song
+  is ready before it is needed, and search shows songs first.
+- **Lighter on memory.** Dannify holds less while you use it and gives back what
+  it no longer needs, with nothing taken away.
+- **Music that rides out a change of network.** Moving between Wi-Fi and mobile
+  data, or coming back from no connection at all, picks up by itself within
+  seconds.
+- **Stories wait for you.** Your week, month and year open still and play only
+  when you press Play. Reading one leaves the song you are hearing alone.
+- **Private chats in rooms,** from People, with Sent and Delivered, and Try
+  again when something could not go.
+- **Answer from the notification** on a computer as well as on a phone.
+- **Fixed:** a black screen on phones after the app was opened over itself;
+  pressing a notification on Windows doing nothing; Next spinning for ever on a
+  song that could not start; a stalled song jumping when it came back; a first
+  tap on the bottom bar that went nowhere; long chats losing older messages;
+  Send closing the keyboard.
+
+## 5.0.0
+
+Rooms with a real chat, your music on your other devices, and a Dannify
+that keeps going on any connection, with the screen off or the app put away.
+
+- **A real chat in rooms.** Reply to a message, or swipe it; change or take
+  back what you said within a minute; send Dannify's own stickers,
+  pictures and files; and see what was said while your connection dropped.
+  Long chats stay smooth, the newest message stays in sight when the
+  keyboard opens, and messages sent quickly are never lost.
+- **Rooms that look after themselves.** The admin decides what everyone may
+  do (play and pause, add songs, chat, send pictures, invite) and can name
+  co-admins; the room carries on with a co-admin when the admin goes.
+  Music paused too long is mentioned, then ended, while the room and its
+  chat stay. Now Playing in a room shows the song, where it is and who is
+  listening, and everyone stays closely in step.
+- **Play on your other devices.** Add your phone and your computer to each
+  other once, by a code or a QR, then choose where the music plays and
+  control it from either: play and pause, the song's place, its volume,
+  its lyrics, and your keyboard's keys.
+- **Invites that open Dannify.** A room link opens Dannify straight away,
+  on Android and on a computer, with a page for anyone who does not have
+  it yet.
+- **Android, out of sight.** Songs keep saving, updates keep downloading
+  and rooms stay open with Dannify put away. Room messages arrive as a
+  conversation you can answer from the notification, and pictures and
+  files you save go to your Pictures and Downloads.
+- **Any connection.** Searches, songs and updates hold on through a weak or
+  dropping network, and updates are found even when GitHub is unreachable.
+- **A new website** at dannify-app.vercel.app, with downloads for every
+  device and a live status page.
+- **Fixes.** Saving songs on Android no longer fails or hangs when Dannify
+  leaves the screen; a rare crash when music was started from a headset
+  with Dannify closed is gone; lyrics light up as you hear them, even on
+  Bluetooth; on an artist's page on a phone the play button no longer
+  covers the download progress; and errors are told to Dannify by
+  themselves, without anything about you (Settings > About can turn this
+  off).
+
 ## 4.18.0
 
 Rooms that feel alive, updates that look after themselves, and a Dannify
