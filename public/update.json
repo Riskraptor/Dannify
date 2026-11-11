@@ -1,110 +1,70 @@
 {
-  "version": "5.2.0.1",
-  "tag": "v5.2.0.1",
-  "published": "2026-11-11T05:59:04Z",
-  "expires": 1799560744,
-  "notes": "Dannify 5.2.0 · fix 1: smoother lyrics and a lighter player on phones.\n\n## Fixed\n\n- On a phone, the lyrics no longer stutter as the next line comes in. The lines around the one being sung are sharp again (they fade instead of blurring), and the lyrics move with the phone's own smooth scrolling.\n- A long-held word no longer jumps up off the line.\n- The player's background is drawn once, lightly, so it opens without a hitch.\n- With no other device added, the devices sheet no longer says \"Playing on this phone\" twice.\n",
-  "page": "https://github.com/Riskraptor/Dannify/releases/tag/v5.2.0.1",
+  "version": "5.2.0.2",
+  "tag": "v5.2.0.2",
+  "published": "2026-11-11T07:15:34Z",
+  "expires": 1799565334,
+  "notes": "Dannify 5.2.0 · fix 2: easier to find, smoother to use.\n\n## What's new\n\n- **Identify song, Radio and Podcasts** are now right on Home, under the greeting, a tap each. \"Name that song\" is now called \"Identify song\".\n- **A cleaner sound sheet.** Three tabs (Equalizer, Effects, Playback), each on one screen with no scrolling, the controls grouped on cards.\n- **Smoother bottom bar.** The player slides into the bar as you scroll, without a stutter.\n- **When a song can't be identified,** quick tips and a way to type its name instead.\n\n## Fixed\n\n- A new song's lyrics show as loading until they arrive, instead of \"No lyrics found\" first; and the \"No lyrics yet\" panel is simpler, with one clear button.\n- Your Library no longer lists Downloaded twice, and the \"Your music lately\" cards no longer repeat each other's line.\n",
+  "page": "https://github.com/Riskraptor/Dannify/releases/tag/v5.2.0.2",
   "mirrors": [
-    "https://dannify.kavangi.co.ke/dl/v5.2.0.1/",
-    "https://dannify-app.vercel.app/dl/v5.2.0.1/",
-    "https://github.com/Riskraptor/Dannify/releases/download/v5.2.0.1/"
+    "https://dannify.kavangi.co.ke/dl/v5.2.0.2/",
+    "https://dannify-app.vercel.app/dl/v5.2.0.2/",
+    "https://github.com/Riskraptor/Dannify/releases/download/v5.2.0.2/"
   ],
   "files": [
     {
-      "name": "Dannify-Setup-5.2.0.1.exe",
-      "size": 25075799,
-      "sha256": "05d583ab59c8e1f0ccaffa201e7255cd5d8570135d49b9582388056e1df12753"
+      "name": "Dannify-Setup-5.2.0.2.exe",
+      "size": 25078672,
+      "sha256": "073775c5633f794e926fac38a875c4ce1e216e44bff24a1c49fad11153927ca8"
     },
     {
-      "name": "Dannify-Setup-5.2.0.1.exe.dsig",
+      "name": "Dannify-Setup-5.2.0.2.exe.dsig",
       "size": 130,
-      "sha256": "416b3e793db0b75516c538747c7b4786bcb59ab51160c2e00e783f22b2fb9fe6"
+      "sha256": "a4cc180b2819f918e834263d32299ae430088b685415f612970b45642fc13540"
     },
     {
-      "name": "package-5.2.0.1.json",
+      "name": "package-5.2.0.2.json",
       "size": 121945,
-      "sha256": "6a1c0805cfbd45a7750d6f170e651db435b1c72e45700aa1c325112f54b2fd75"
+      "sha256": "3b673df5a7d2b8c2facc3c492167b727ef543ed7d527454774edf7e889bce152"
     },
     {
-      "name": "package-5.2.0.1.json.dsig",
+      "name": "package-5.2.0.2.json.dsig",
       "size": 130,
-      "sha256": "fb60e919983ff44bcd318e72f1305851076ed8d19df86dcf36c700047fec4b4c"
+      "sha256": "bfcb2c86f4803da20c9890b95ed54d73db1e3af2eaa6aae7a0376205f700a50b"
     },
     {
-      "name": "package-5.2.0.1.zip",
-      "size": 29979045,
-      "sha256": "26ca3c84081d95c03ba4f7b7208e0469fd9d9acd1f42bc9324fa4972ae48df32"
+      "name": "package-5.2.0.2.zip",
+      "size": 29980298,
+      "sha256": "605efabe37fe7f3d2382536f6d59fcdf020898bd372407ef6ff5e4a7273a88ab"
     },
     {
-      "name": "linux-dannify_5.2.0.1_amd64.deb",
-      "size": 18904676,
-      "sha256": "6892ef01f0b48ad1ce629a6fd9ba47f6c9d8244bfb2d014dc7b30244a5232593"
+      "name": "linux-dannify_5.2.0.2_amd64.deb",
+      "size": 18906624,
+      "sha256": "ffdf2f7ac925343cc3436725c346743cef02de5c6e63caee4d9596f2d4eb55f1"
     },
     {
-      "name": "android-Dannify-5.2.0.1-arm64.apk",
-      "size": 30416539,
-      "sha256": "15ab052525ee952a08fe6c3ab1f297bcda7967ac59c3e895c4534e2232f00e26"
+      "name": "android-Dannify-5.2.0.2-arm64.apk",
+      "size": 30420635,
+      "sha256": "b300fa9372bf6f793172117d498dc10cc410fdfe84b476e32d8c4e035c165999"
     },
     {
-      "name": "android-Dannify-5.2.0.1-x86_64.apk",
+      "name": "android-Dannify-5.2.0.2-x86_64.apk",
       "size": 30912077,
-      "sha256": "71d942537b2c6b6e1e4c87052e22c693b1d5d2eeada01617a9de2ef2aceb51f9"
+      "sha256": "6ddd9b5aa1f2aa47ec00e90489155a5647445268d4df9461e1e341f3b2d53fa8"
     },
     {
-      "name": "linux-dannify_5.2.0.1_amd64.deb.dsig",
+      "name": "linux-dannify_5.2.0.2_amd64.deb.dsig",
       "size": 130,
-      "sha256": "838f23385bea2e141dad62a25d3139c5c6c7a650fdf0af4f58fab10b81b05530"
+      "sha256": "3871214c71cce17dc81c04c3272bcc29ac6ac5ea851feb5ec6f2e5497bf9dfa7"
     },
     {
-      "name": "android-Dannify-5.2.0.1-arm64.apk.dsig",
+      "name": "android-Dannify-5.2.0.2-arm64.apk.dsig",
       "size": 130,
-      "sha256": "38bf4ba57ca150710002766f13abb865a33da04b08f59363709e4bccde28f4ec"
+      "sha256": "5af56da0ebd089572247aa578cd3dfa088cbab0e3d3e01ab6d1ddcaf32204234"
     },
     {
-      "name": "android-Dannify-5.2.0.1-x86_64.apk.dsig",
+      "name": "android-Dannify-5.2.0.2-x86_64.apk.dsig",
       "size": 130,
-      "sha256": "c46818d9ff49a7c8fb8771d79f780d3e50a73bff5544e1d98096e80d8143059d"
-    },
-    {
-      "name": "macos-Dannify-5.2.0.1-arm64.zip",
-      "size": 29203249,
-      "sha256": "9c4358e23ac0d9c25a78232316bf4e9ce939572fe7d770162108ee9364a331e1"
-    },
-    {
-      "name": "macos-Dannify-5.2.0.1-arm64.dmg",
-      "size": 32226785,
-      "sha256": "0a354cb88e3d1aa6d877fb24c9cae467fe9a2b42a6cde6881197b1a51f9b2311"
-    },
-    {
-      "name": "macos-Dannify-5.2.0.1-x64.zip",
-      "size": 29834363,
-      "sha256": "ede89f223ed02a44b1bfafa7dc5e4541773ee71ef84ab73ba7f35e6f07d5277e"
-    },
-    {
-      "name": "macos-Dannify-5.2.0.1-x64.dmg",
-      "size": 32994523,
-      "sha256": "bf4e0b3fdbbfe54e97dcbc192798335c38237348cbd25f0c3bab3b1a621ae073"
-    },
-    {
-      "name": "macos-Dannify-5.2.0.1-arm64.zip.dsig",
-      "size": 130,
-      "sha256": "d9b6ab5d0a279ae9fccb0839987f1398562c8f5fb485331db659662a6098e28c"
-    },
-    {
-      "name": "macos-Dannify-5.2.0.1-arm64.dmg.dsig",
-      "size": 130,
-      "sha256": "3cbe996486629030f758aa202b40cedb096bd5e011ddc9c4153589647910f546"
-    },
-    {
-      "name": "macos-Dannify-5.2.0.1-x64.zip.dsig",
-      "size": 130,
-      "sha256": "28ad8d1b3d44a244e6f8d339d590e1eecf6f22fcaac18f67b680a710d82f3166"
-    },
-    {
-      "name": "macos-Dannify-5.2.0.1-x64.dmg.dsig",
-      "size": 130,
-      "sha256": "03117e3dcbafda4e00066f5527d18045c3112d23b49d9721732d77ca78d63f5c"
+      "sha256": "3f2a4e7aeb1edd59377d3b6843d0d1880eefd17c51bf7a6215e8cb4548bf5fee"
     }
   ]
 }
