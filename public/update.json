@@ -1,110 +1,70 @@
 {
-  "version": "5.2.0",
-  "tag": "v5.2.0",
-  "published": "2026-11-11T04:54:30Z",
-  "expires": 1799556870,
-  "notes": "Dannify 5.2: a whole new look on your phone, name any song you hear, live radio and podcasts, a finer equalizer, lyrics that move, and everything faster.\n\n## What's new\n\n- **A whole new look on your phone.** A glass bar that tucks away as you scroll, a player that grows out of the mini player, bigger controls, and the cover's colours all through Dannify. Choose pure black, or a palette from your wallpaper.\n- **Name that song.** Hold your phone near the music, or let your computer hear it, and Dannify tells you what it is, then plays it. On a phone it is also in Quick Settings, on a home screen widget and on the icon's long press. Your own music pauses while it listens.\n- **Live radio.** Stations near you and around the world, with the song on air as it changes, places to explore, favourites and the stations you played lately. A station keeps playing with Dannify closed, shows LIVE on your lock screen, and any station missing from the list can be added by its link.\n- **Podcasts.** Search shows, follow them, and every episode carries on where you stopped.\n- **A finer equalizer.** 15 bands, sounds for Afrobeats, Amapiano, Bongo Flava, Gospel and more, your own headphones evened out from thousands of measurements, and remixes such as slowed + reverb.\n- **Lyrics that move.** Six ways for the words to light up, more songs timed word by word, and a readable line under lyrics written in other scripts.\n- **New widgets.** The player in six sizes with bigger buttons, a widget that is all cover, and one that names the song playing around you.\n- **Faster.** Artist pages open in about half a second, search answers sooner, Home is ready sooner on a first start, and the next song is ready before the one playing ends.\n- **Updates that download faster and never start over.** Dannify picks the quickest server, fetches in several pieces at once and carries on after a dropped connection.\n- **A volume slider on your phone,** in the sound sheet, that moves with the phone's own buttons.\n- **Home and Library made easier.** Song shelves on Home swipe sideways, four rows at a time; Your Library scrolls as one page.\n- **Your devices in plain words:** Move music, Remote control, Bring music here.\n- **Updates are always on, on a phone.** Setting up asks once for permission to install Dannify's updates, and Dannify waits until it is given, so every phone stays up to date.\n- **A sharper icon,** with a brighter play mark.\n\n## Fixed\n\n- With some lyrics looks, a pale block could cover the lyrics instead of lighting up the words.\n- In the dark look, a pale cover no longer turns the player and its lyrics grey.\n- On a TV, the screen stays lit while music plays: the screensaver could push Dannify away and stop the music.\n- Room codes could sit half under the phone's keyboard.\n- Jump back in could show the same song twice.\n- A station with a very long name no longer fills the player: it shows the name before its tagline.\n- Home's charts follow the country you choose from the first start.\n- Song titles some stations send with emoji written out as codes now show the emoji.\n- On a phone, the sound sheet has a close button, closes with a pull down or Back, and keeps its tabs in view.\n- Home's song shelves are lighter, with a ⋮ button for each song, and a shelf no longer appears twice.\n",
-  "page": "https://github.com/Riskraptor/Dannify/releases/tag/v5.2.0",
+  "version": "5.2.0.1",
+  "tag": "v5.2.0.1",
+  "published": "2026-11-11T05:59:04Z",
+  "expires": 1799560744,
+  "notes": "Dannify 5.2.0 · fix 1: smoother lyrics and a lighter player on phones.\n\n## Fixed\n\n- On a phone, the lyrics no longer stutter as the next line comes in. The lines around the one being sung are sharp again (they fade instead of blurring), and the lyrics move with the phone's own smooth scrolling.\n- A long-held word no longer jumps up off the line.\n- The player's background is drawn once, lightly, so it opens without a hitch.\n- With no other device added, the devices sheet no longer says \"Playing on this phone\" twice.\n",
+  "page": "https://github.com/Riskraptor/Dannify/releases/tag/v5.2.0.1",
   "mirrors": [
-    "https://dannify.kavangi.co.ke/dl/v5.2.0/",
-    "https://dannify-app.vercel.app/dl/v5.2.0/",
-    "https://github.com/Riskraptor/Dannify/releases/download/v5.2.0/"
+    "https://dannify.kavangi.co.ke/dl/v5.2.0.1/",
+    "https://dannify-app.vercel.app/dl/v5.2.0.1/",
+    "https://github.com/Riskraptor/Dannify/releases/download/v5.2.0.1/"
   ],
   "files": [
     {
-      "name": "Dannify-Setup-5.2.0.exe",
-      "size": 25072814,
-      "sha256": "ec4289ed7680fad0f5d1c921b425ec60d6ec277f1644d26bfb888a2e37e2d0e1"
+      "name": "Dannify-Setup-5.2.0.1.exe",
+      "size": 25075799,
+      "sha256": "05d583ab59c8e1f0ccaffa201e7255cd5d8570135d49b9582388056e1df12753"
     },
     {
-      "name": "Dannify-Setup-5.2.0.exe.dsig",
+      "name": "Dannify-Setup-5.2.0.1.exe.dsig",
       "size": 130,
-      "sha256": "89a5eb66b341c6e60281e77d963626967d3bce3801f87aeaa7c20b1eeb51c267"
+      "sha256": "416b3e793db0b75516c538747c7b4786bcb59ab51160c2e00e783f22b2fb9fe6"
     },
     {
-      "name": "package-5.2.0.json",
-      "size": 121943,
-      "sha256": "7d44f1a28ced324045341f53da87ffd04cb860c9fab4847ba8a1f463c914440d"
+      "name": "package-5.2.0.1.json",
+      "size": 121945,
+      "sha256": "6a1c0805cfbd45a7750d6f170e651db435b1c72e45700aa1c325112f54b2fd75"
     },
     {
-      "name": "package-5.2.0.json.dsig",
+      "name": "package-5.2.0.1.json.dsig",
       "size": 130,
-      "sha256": "285d69b02e20b06db518813352e2e31c07a1d5812aa00f78d3c9ac3877a26dee"
+      "sha256": "fb60e919983ff44bcd318e72f1305851076ed8d19df86dcf36c700047fec4b4c"
     },
     {
-      "name": "package-5.2.0.zip",
-      "size": 29980578,
-      "sha256": "d20420cb366dfe5e865bdfb35b6e171c3629dec5a6f7e7c10d9716920d1d6e19"
+      "name": "package-5.2.0.1.zip",
+      "size": 29979045,
+      "sha256": "26ca3c84081d95c03ba4f7b7208e0469fd9d9acd1f42bc9324fa4972ae48df32"
     },
     {
-      "name": "linux-dannify_5.2.0_amd64.deb",
-      "size": 18904872,
-      "sha256": "27581cd3e153429064b8d639cec6327b449b4cc56261df2586029a5c4b89f099"
+      "name": "linux-dannify_5.2.0.1_amd64.deb",
+      "size": 18904676,
+      "sha256": "6892ef01f0b48ad1ce629a6fd9ba47f6c9d8244bfb2d014dc7b30244a5232593"
     },
     {
-      "name": "android-Dannify-5.2.0-arm64.apk",
+      "name": "android-Dannify-5.2.0.1-arm64.apk",
       "size": 30416539,
-      "sha256": "2535f4e127e79b486c9d23c7ff8f3f60835abc1981e803162b6e89273a050558"
+      "sha256": "15ab052525ee952a08fe6c3ab1f297bcda7967ac59c3e895c4534e2232f00e26"
     },
     {
-      "name": "android-Dannify-5.2.0-x86_64.apk",
+      "name": "android-Dannify-5.2.0.1-x86_64.apk",
       "size": 30912077,
-      "sha256": "b4e47c5d7016fe4433de25eeac0aff50efff798d4751f3fcc2a5646f78112386"
+      "sha256": "71d942537b2c6b6e1e4c87052e22c693b1d5d2eeada01617a9de2ef2aceb51f9"
     },
     {
-      "name": "linux-dannify_5.2.0_amd64.deb.dsig",
+      "name": "linux-dannify_5.2.0.1_amd64.deb.dsig",
       "size": 130,
-      "sha256": "02d37b71dc2d9b60633194113541e220772b4eb88e7f1dd9baeebb56c206752b"
+      "sha256": "838f23385bea2e141dad62a25d3139c5c6c7a650fdf0af4f58fab10b81b05530"
     },
     {
-      "name": "android-Dannify-5.2.0-arm64.apk.dsig",
+      "name": "android-Dannify-5.2.0.1-arm64.apk.dsig",
       "size": 130,
-      "sha256": "ab961810873afeeab25b63c0339c08177f84aa91154b0f3d5d74a9c0b8dc6507"
+      "sha256": "38bf4ba57ca150710002766f13abb865a33da04b08f59363709e4bccde28f4ec"
     },
     {
-      "name": "android-Dannify-5.2.0-x86_64.apk.dsig",
+      "name": "android-Dannify-5.2.0.1-x86_64.apk.dsig",
       "size": 130,
-      "sha256": "bbc7ce9cc89fb512eefc89d9ab2aec262033ee094152cbae8908e1a6b3a45213"
-    },
-    {
-      "name": "macos-Dannify-5.2.0-arm64.zip",
-      "size": 29202567,
-      "sha256": "21f840d9f7659817de292eec80bb409cbb93410f59cb7cfed59447a3bbcbc030"
-    },
-    {
-      "name": "macos-Dannify-5.2.0-arm64.dmg",
-      "size": 32224601,
-      "sha256": "9008df932de5941ae9422be2d8b097dab0cee9a07988c1a70859d6c0a622f844"
-    },
-    {
-      "name": "macos-Dannify-5.2.0-x64.zip",
-      "size": 29835965,
-      "sha256": "6c464d6d526435a774bf3ebb146ace2ee1d343991b4e6d387f1f7fe88db83e00"
-    },
-    {
-      "name": "macos-Dannify-5.2.0-x64.dmg",
-      "size": 32995559,
-      "sha256": "6c16ccd36714a61b0f9b9a458c43c79d7cb30c329a8e7a81ba63338ec5a67cab"
-    },
-    {
-      "name": "macos-Dannify-5.2.0-arm64.zip.dsig",
-      "size": 130,
-      "sha256": "7e7b8aebc42bc37168e424273e62e99b9a1b5a1c7b499e6cb265a91d92d1f126"
-    },
-    {
-      "name": "macos-Dannify-5.2.0-arm64.dmg.dsig",
-      "size": 130,
-      "sha256": "2000ce5d35ac3510863f16af05c088610778506dc8749aa0f84c75c505f57dae"
-    },
-    {
-      "name": "macos-Dannify-5.2.0-x64.zip.dsig",
-      "size": 130,
-      "sha256": "006ba48255dff826afd95a384f4e76e21e81efe307701b442c3e209ff486cf0a"
-    },
-    {
-      "name": "macos-Dannify-5.2.0-x64.dmg.dsig",
-      "size": 130,
-      "sha256": "65f0aa9ef745ac0da2337b3783318849873de102034e0af75119a7b0a4982b15"
+      "sha256": "c46818d9ff49a7c8fb8771d79f780d3e50a73bff5544e1d98096e80d8143059d"
     }
   ]
 }
