@@ -65,6 +65,46 @@
       "name": "android-Dannify-5.2.0.1-x86_64.apk.dsig",
       "size": 130,
       "sha256": "c46818d9ff49a7c8fb8771d79f780d3e50a73bff5544e1d98096e80d8143059d"
+    },
+    {
+      "name": "macos-Dannify-5.2.0.1-arm64.zip",
+      "size": 29203249,
+      "sha256": "9c4358e23ac0d9c25a78232316bf4e9ce939572fe7d770162108ee9364a331e1"
+    },
+    {
+      "name": "macos-Dannify-5.2.0.1-arm64.dmg",
+      "size": 32226785,
+      "sha256": "0a354cb88e3d1aa6d877fb24c9cae467fe9a2b42a6cde6881197b1a51f9b2311"
+    },
+    {
+      "name": "macos-Dannify-5.2.0.1-x64.zip",
+      "size": 29834363,
+      "sha256": "ede89f223ed02a44b1bfafa7dc5e4541773ee71ef84ab73ba7f35e6f07d5277e"
+    },
+    {
+      "name": "macos-Dannify-5.2.0.1-x64.dmg",
+      "size": 32994523,
+      "sha256": "bf4e0b3fdbbfe54e97dcbc192798335c38237348cbd25f0c3bab3b1a621ae073"
+    },
+    {
+      "name": "macos-Dannify-5.2.0.1-arm64.zip.dsig",
+      "size": 130,
+      "sha256": "d9b6ab5d0a279ae9fccb0839987f1398562c8f5fb485331db659662a6098e28c"
+    },
+    {
+      "name": "macos-Dannify-5.2.0.1-arm64.dmg.dsig",
+      "size": 130,
+      "sha256": "3cbe996486629030f758aa202b40cedb096bd5e011ddc9c4153589647910f546"
+    },
+    {
+      "name": "macos-Dannify-5.2.0.1-x64.zip.dsig",
+      "size": 130,
+      "sha256": "28ad8d1b3d44a244e6f8d339d590e1eecf6f22fcaac18f67b680a710d82f3166"
+    },
+    {
+      "name": "macos-Dannify-5.2.0.1-x64.dmg.dsig",
+      "size": 130,
+      "sha256": "03117e3dcbafda4e00066f5527d18045c3112d23b49d9721732d77ca78d63f5c"
     }
   ]
 }
