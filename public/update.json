@@ -1,110 +1,110 @@
 {
-  "version": "5.2.0.2",
-  "tag": "v5.2.0.2",
-  "published": "2026-11-11T07:15:34Z",
-  "expires": 1799565334,
-  "notes": "Dannify 5.2.0 · fix 2: easier to find, smoother to use.\n\n## What's new\n\n- **Identify song, Radio and Podcasts** are now right on Home, under the greeting, a tap each. \"Name that song\" is now called \"Identify song\".\n- **A cleaner sound sheet.** Three tabs (Equalizer, Effects, Playback), each on one screen with no scrolling, the controls grouped on cards.\n- **Smoother bottom bar.** The player slides into the bar as you scroll, without a stutter.\n- **When a song can't be identified,** quick tips and a way to type its name instead.\n\n## Fixed\n\n- A new song's lyrics show as loading until they arrive, instead of \"No lyrics found\" first; and the \"No lyrics yet\" panel is simpler, with one clear button.\n- Your Library no longer lists Downloaded twice, and the \"Your music lately\" cards no longer repeat each other's line.\n",
-  "page": "https://github.com/Riskraptor/Dannify/releases/tag/v5.2.0.2",
+  "version": "5.3.0",
+  "tag": "v5.3.0",
+  "published": "2026-12-12T23:36:14Z",
+  "expires": 1802302574,
+  "notes": "Dannify 5.3: a profile of your own, likes that need no account, playlists your way, and a radio that always starts.\n\n## What's new\n\n- **Your own profile.** Give Dannify your name and picture: tap your profile at the top. It shows across the app, signed in to Google or not.\n- **Likes without an account.** The heart now works for everyone, and your Liked Songs are kept in Dannify. Signed in, they go to your Google account too, and signing out loses none of them.\n- **Playlists your way.** Give a playlist a cover of your own (tap its cover), and sort its songs by title, artist, recently added or length. Your own order is always kept.\n- **Pick your channel.** If your Google account has more than one channel, choose which one Dannify uses in Settings > Accounts.\n\n## Fixed\n\n- Starting a radio from your library, the queue or history no longer says the song can't be found, including when you control another device. A song with no radio now says so.\n- The like button no longer does nothing when you aren't signed in.\n",
+  "page": "https://github.com/Riskraptor/Dannify/releases/tag/v5.3.0",
   "mirrors": [
-    "https://dannify.kavangi.co.ke/dl/v5.2.0.2/",
-    "https://dannify-app.vercel.app/dl/v5.2.0.2/",
-    "https://github.com/Riskraptor/Dannify/releases/download/v5.2.0.2/"
+    "https://dannify.kavangi.co.ke/dl/v5.3.0/",
+    "https://dannify-app.vercel.app/dl/v5.3.0/",
+    "https://github.com/Riskraptor/Dannify/releases/download/v5.3.0/"
   ],
   "files": [
     {
-      "name": "Dannify-Setup-5.2.0.2.exe",
-      "size": 25078672,
-      "sha256": "073775c5633f794e926fac38a875c4ce1e216e44bff24a1c49fad11153927ca8"
+      "name": "Dannify-Setup-5.3.0.exe",
+      "size": 25114725,
+      "sha256": "c2a2d797b2975c7b775f80a89dcd222fed7830168bfc1ae8a50cb6a0bd314a8d"
     },
     {
-      "name": "Dannify-Setup-5.2.0.2.exe.dsig",
+      "name": "Dannify-Setup-5.3.0.exe.dsig",
       "size": 130,
-      "sha256": "a4cc180b2819f918e834263d32299ae430088b685415f612970b45642fc13540"
+      "sha256": "86f352bf9f80eb793cd2b67f87aad6b04cd6710edf3b265e467870b7fa6d1f7f"
     },
     {
-      "name": "package-5.2.0.2.json",
-      "size": 121945,
-      "sha256": "3b673df5a7d2b8c2facc3c492167b727ef543ed7d527454774edf7e889bce152"
+      "name": "package-5.3.0.json",
+      "size": 121943,
+      "sha256": "0d14fcfdd5cfcec530315f8ab338a6636ac83d7c46eb66195d92a3e535b92fbf"
     },
     {
-      "name": "package-5.2.0.2.json.dsig",
+      "name": "package-5.3.0.json.dsig",
       "size": 130,
-      "sha256": "bfcb2c86f4803da20c9890b95ed54d73db1e3af2eaa6aae7a0376205f700a50b"
+      "sha256": "38e7b1e9786c23c127b698b582dff6826cbff4a625f159dd7f5f4e756031af08"
     },
     {
-      "name": "package-5.2.0.2.zip",
-      "size": 29980298,
-      "sha256": "605efabe37fe7f3d2382536f6d59fcdf020898bd372407ef6ff5e4a7273a88ab"
+      "name": "package-5.3.0.zip",
+      "size": 30022667,
+      "sha256": "75201b0fdb5b0b8db5adb04606df8d2551332e1640a4b829c042fce90aaefb2c"
     },
     {
-      "name": "linux-dannify_5.2.0.2_amd64.deb",
-      "size": 18906624,
-      "sha256": "ffdf2f7ac925343cc3436725c346743cef02de5c6e63caee4d9596f2d4eb55f1"
+      "name": "linux-dannify_5.3.0_amd64.deb",
+      "size": 18924812,
+      "sha256": "67ab8259c34b23e967e3e3808f3d805bd8eb90ba3afc19ee26bb0da179a5b0a5"
     },
     {
-      "name": "android-Dannify-5.2.0.2-arm64.apk",
-      "size": 30420635,
-      "sha256": "b300fa9372bf6f793172117d498dc10cc410fdfe84b476e32d8c4e035c165999"
+      "name": "macos-Dannify-5.3.0-arm64.zip",
+      "size": 29258536,
+      "sha256": "cb19e6b6eab93b32e6fd1d7edfe51f7b236b8ff9205f8b8e663d950809945c3a"
     },
     {
-      "name": "android-Dannify-5.2.0.2-x86_64.apk",
-      "size": 30912077,
-      "sha256": "6ddd9b5aa1f2aa47ec00e90489155a5647445268d4df9461e1e341f3b2d53fa8"
+      "name": "macos-Dannify-5.3.0-arm64.dmg",
+      "size": 31914558,
+      "sha256": "f41c29a0b7b8cc4960cb7d988d282fcc63e435f8cb092ba53ad4677ed4d080f1"
     },
     {
-      "name": "linux-dannify_5.2.0.2_amd64.deb.dsig",
+      "name": "macos-Dannify-5.3.0-x64.zip",
+      "size": 29951879,
+      "sha256": "fb29ac97573fa01f32b3573c16f358311fecaf354f6e05608bc23876219934a8"
+    },
+    {
+      "name": "macos-Dannify-5.3.0-x64.dmg",
+      "size": 32812475,
+      "sha256": "c5b696ab7ad62e9b1ba3a800056387eb7493f7ff10d135040a885a776238286b"
+    },
+    {
+      "name": "android-Dannify-5.3.0-arm64.apk",
+      "size": 30477979,
+      "sha256": "1744c6016ecacfe4ab001c506db12e78f1079edd16a809dbfa75470fb4b8244d"
+    },
+    {
+      "name": "android-Dannify-5.3.0-x86_64.apk",
+      "size": 30969421,
+      "sha256": "77cf03c9e0e50b0fe9a5ca094ff5f716787df0c951fb9aee36b0538b78f0dcd4"
+    },
+    {
+      "name": "linux-dannify_5.3.0_amd64.deb.dsig",
       "size": 130,
-      "sha256": "3871214c71cce17dc81c04c3272bcc29ac6ac5ea851feb5ec6f2e5497bf9dfa7"
+      "sha256": "7ece7a6f12504e1c9c80d96125f6aa9f95883292091ef7b3e833e64c6013404f"
     },
     {
-      "name": "android-Dannify-5.2.0.2-arm64.apk.dsig",
+      "name": "macos-Dannify-5.3.0-arm64.zip.dsig",
       "size": 130,
-      "sha256": "5af56da0ebd089572247aa578cd3dfa088cbab0e3d3e01ab6d1ddcaf32204234"
+      "sha256": "c72516e76ea208e97852b0a9e742893e5f0e667800917e955333e18ddd0a7cef"
     },
     {
-      "name": "android-Dannify-5.2.0.2-x86_64.apk.dsig",
+      "name": "macos-Dannify-5.3.0-arm64.dmg.dsig",
       "size": 130,
-      "sha256": "3f2a4e7aeb1edd59377d3b6843d0d1880eefd17c51bf7a6215e8cb4548bf5fee"
+      "sha256": "0e15444d9fcb5e718ae9a0f2237c90738e4fd7a09d1780343447ebe1c315826b"
     },
     {
-      "name": "macos-Dannify-5.2.0.2-arm64.zip",
-      "size": 29203852,
-      "sha256": "b79ee9a68f470a07e2631588904c67d964aa76bc827585cf69105aa9fec60ef3"
-    },
-    {
-      "name": "macos-Dannify-5.2.0.2-arm64.dmg",
-      "size": 32229523,
-      "sha256": "b3600b53416a40e68e8176f15d32a1923bace468775061f0f3f641eb510b3941"
-    },
-    {
-      "name": "macos-Dannify-5.2.0.2-x64.zip",
-      "size": 29837713,
-      "sha256": "7fc154c517ba6e20f612823a11bf95b51500b01858c38094c8d8427d2fcba54e"
-    },
-    {
-      "name": "macos-Dannify-5.2.0.2-x64.dmg",
-      "size": 33264270,
-      "sha256": "2aec9d6a63b9b3fbfa82c735f0cb3849222e877ee14f6477cc2c675f6e385dbe"
-    },
-    {
-      "name": "macos-Dannify-5.2.0.2-arm64.zip.dsig",
+      "name": "macos-Dannify-5.3.0-x64.zip.dsig",
       "size": 130,
-      "sha256": "32327a6d84acbb24420d5f47972b8d8493097ce3a223ff0da5adad7ca4c200e0"
+      "sha256": "69e17c37c8efc6b557613a02d93c7f9adc64614cf77f8ce38cf793d9a7c07843"
     },
     {
-      "name": "macos-Dannify-5.2.0.2-arm64.dmg.dsig",
+      "name": "macos-Dannify-5.3.0-x64.dmg.dsig",
       "size": 130,
-      "sha256": "02390a5021f68fb91b7447e74f4b526813a90f1cffe3eb7d4440107f2ada633c"
+      "sha256": "a002f24c0ffdd863306e38d6c7f64150e03e39152c56c6ee4f7b517d59025cb2"
     },
     {
-      "name": "macos-Dannify-5.2.0.2-x64.zip.dsig",
+      "name": "android-Dannify-5.3.0-arm64.apk.dsig",
       "size": 130,
-      "sha256": "2803094140a92418f74f17cceb8aba31d5ef141adb1eb7ce86bb20f3f19ffd6f"
+      "sha256": "a41be10eda0c5301c520a09c8c345cc011137be3edbf921f6ddee7ff8c9a6d2a"
     },
     {
-      "name": "macos-Dannify-5.2.0.2-x64.dmg.dsig",
+      "name": "android-Dannify-5.3.0-x86_64.apk.dsig",
       "size": 130,
-      "sha256": "dfe97205b977392c50651ad113898bb777dc1e8f8f2987c4a3c13938f1ac16b8"
+      "sha256": "b6f75f9eee18be39ef20afd096a4e221ea08069f57a8aa21a8bbb0d37b36025c"
     }
   ]
 }
