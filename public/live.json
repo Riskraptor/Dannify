@@ -1,11 +1,6 @@
 {
-  "version": 21,
-  "rooms": {
-    "servers": [
-      "wss://dannify-relay.onrender.com/ws"
-    ]
-  },
-  "signed_at": 1793452586,
+  "version": 27,
+  "signed_at": 1797551805,
   "sources": [
     "https://dannify-live.onrender.com/live.json"
   ],
@@ -30,5 +25,11 @@
     "notes": {
       "en": "Dannify 5.0 keeps rooms, devices and updates working"
     }
+  },
+  "rooms": {
+    "servers": [
+      "wss://dannify-relay-2.onrender.com/ws",
+      "wss://dannify-relay.onrender.com/ws"
+    ]
   }
 }
