@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import RoomMock from '../components/RoomMock.astro';
+import { href, words, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const w = words(lang);
+const r = w.rooms;
+const at = (to: string) => href(lang, to);
+---
+<Base lang={lang} path="/rooms/" title={w.meta.rooms} description={w.meta.roomsDesc}>
+  <div class="glow-bg">
+    <section class="wrap page-hero split" style="padding-bottom:40px">
+      <div>
+        <p class="eyebrow"><Icon name="users" size={16} />{r.eyebrow}</p>
+        <h1>{r.title}</h1>
+        <p class="lead">{r.lead}</p>
+        <form class="join-box" id="join" action={at('/join/')} method="get" data-code-form>
+          <label for="room-code">{r.joinTitle}</label>
+          <div class="code-row">
+            <input id="room-code" name="c" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="QF6 HBL" aria-describedby="room-code-hint" />
+            <button class="btn btn-primary" type="submit">{r.joinBtn}</button>
+          </div>
+          <small id="room-code-hint">{r.joinHint}</small>
+        </form>
+      </div>
+      <RoomMock lang={lang} />
+    </section>
+  </div>
+
+  <section class="wrap section" id="start" aria-labelledby="how-title">
+    <div class="head"><h2 id="how-title">{r.howTitle}</h2></div>
+    <div class="cols cols-3">
+      {r.how.map(([t, d], i) => (
+        <div class="card step-card"><span class="n">{i + 1}</span><h3>{t}</h3><p>{d}</p></div>
+      ))}
+    </div>
+    <p style="margin-top:24px"><a class="btn btn-primary" href={at('/download/')}><Icon name="download" size={18} />{r.cta}</a></p>
+  </section>
+
+  <section class="wrap section-tight" aria-labelledby="chat-title">
+    <div class="split">
+      <div>
+        <h2 id="chat-title">{r.chatTitle}</h2>
+        <p class="lead">{r.chatText}</p>
+        <ul class="check-list">{r.chatList.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <RoomMock lang={lang} />
+    </div>
+  </section>
+
+  <section class="wrap section" id="admins" aria-labelledby="admin-title">
+    <div class="split flip">
+      <div>
+        <h2 id="admin-title">{r.adminTitle}</h2>
+        <p class="lead">{r.adminText}</p>
+        <ul class="check-list">{r.adminList.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="perm-mock" aria-hidden="true">
+        <div class="people">
+          <span><i class="av" style="background:#2ee27a">D</i>Dan <em class="badge">{w.mock.admin}</em></span>
+          <span><i class="av" style="background:#7cf0b0">A</i>Amina <em class="badge">{w.mock.coadmin}</em></span>
+          <span><i class="av" style="background:#f6c86b">W</i>Wanjiru</span>
+          <span><i class="av" style="background:#9ab8ff">B</i>Brian</span>
+        </div>
+        {w.mock.perms.map((x, i) => (
+          <div class="perm"><span>{x}</span><span class:list={['switch', { on: i !== 0 && i !== 4 }]}></span></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section-tight" aria-labelledby="ways-title">
+    <div class="head"><h2 id="ways-title">{r.waysTitle}</h2></div>
+    <div class="cols cols-2">
+      {r.ways.map(([t, d], i) => (
+        <div class="card step-card"><span class="ti" style="display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);margin-bottom:14px"><Icon name={i === 0 ? 'link' : 'chat'} size={20} /></span><h3>{t}</h3><p>{d}</p></div>
+      ))}
+    </div>
+    <div class="card step-card" style="margin-top:16px">
+      <h3 style="display:flex;gap:10px;align-items:center"><Icon name="shield" />{r.privacyTitle}</h3>
+      <p>{r.privacyText}</p>
+    </div>
+  </section>
+</Base>

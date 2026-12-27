@@ -1,0 +1,145 @@
+---
+// The bar at the top: four dropdown menus (the WAI-ARIA disclosure
+// navigation pattern: buttons with aria-expanded, no role="menu"), the
+// language, the look, and the download button. On narrow screens the same
+// menus become accordions in a full-height sheet. Behaviour: src/scripts/nav.ts.
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { LANGS, LANG_NAMES, href, langHref, words, type Lang } from '../i18n';
+import { ISSUES } from '../lib/release';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const w = words(lang);
+const n = w.nav;
+const f = w.features;
+const p = w.platforms;
+const at = (to: string) => href(lang, to);
+const here = (to: string) => (!to.includes('#') && to === path ? 'page' : undefined);
+
+const menus = [
+  {
+    id: 'features', label: n.features, intro: n.featuresIntro,
+    links: [
+      { to: '/#new', icon: 'sparkle', t: f.news, d: f.newsD },
+      { to: '/#name-that-song', icon: 'wave', t: f.name, d: f.nameD },
+      { to: '/#radio', icon: 'radio', t: f.radio, d: f.radioD },
+      { to: '/#sound', icon: 'sliders', t: f.sound, d: f.soundD },
+      { to: '/#lyrics', icon: 'lyrics', t: f.lyrics, d: f.lyricsD },
+      { to: '/rooms/', icon: 'chat', t: f.rooms, d: f.roomsD },
+      { to: '/#devices', icon: 'devices', t: f.devices, d: f.devicesD },
+      { to: '/#stats', icon: 'chart', t: f.stats, d: f.statsD },
+    ],
+    foot: { to: '/#features', t: n.allFeatures },
+  },
+  {
+    id: 'download', label: n.download, intro: n.dlIntro,
+    links: [
+      { to: '/download/#windows', icon: 'windows', t: p.windows, d: p.windowsSub },
+      { to: '/download/#macos', icon: 'macos', t: p.macos, d: `${p.appleSilicon} · ${p.intel}` },
+      { to: '/download/#linux', icon: 'linux', t: p.linux, d: '.deb · 64-bit' },
+      { to: '/android/', icon: 'android', t: p.android, d: p.androidSub },
+      { to: '/android/#tv', icon: 'tv', t: p.tv, d: p.tvSub },
+    ],
+    foot: { to: '/download/#all', t: n.dlAll },
+  },
+  {
+    id: 'rooms', label: n.rooms, intro: n.roomsIntro,
+    links: [
+      { to: '/rooms/', icon: 'users', t: n.roomsWhat, d: n.roomsWhatD },
+      { to: '/rooms/#start', icon: 'play', t: n.roomsStart, d: n.roomsStartD },
+      { to: '/rooms/#join', icon: 'link', t: n.roomsJoin, d: n.roomsJoinD },
+      { to: '/rooms/#admins', icon: 'crown', t: n.roomsAdmin, d: n.roomsAdminD },
+    ],
+    code: true,
+  },
+  {
+    id: 'help', label: n.help, intro: '',
+    links: [
+      { to: '/help/', icon: 'help', t: n.helpQ, d: n.helpQD },
+      { to: '/help/#install', icon: 'download', t: n.helpInstall, d: n.helpInstallD },
+      { to: '/android/#install', icon: 'shield', t: n.helpAndroid, d: n.helpAndroidD },
+      { to: '/status/', icon: 'pulse', t: n.helpStatus, d: n.helpStatusD },
+      { to: ISSUES, icon: 'bug', t: n.helpReport, d: n.helpReportD, external: true },
+    ],
+  },
+];
+---
+<header class="site-header" data-header>
+  <div class="wrap header-row">
+    <a class="brand" href={at('/')} aria-label="Dannify" transition:name="brand">
+      <Logo size={30} />
+      <span>Dannify</span>
+    </a>
+
+    <a class="btn btn-primary btn-sm only-narrow" href={at('/download/')}>{n.download}</a>
+    <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="site-nav" data-burger>
+      <Icon name="menu" class="i-open" />
+      <Icon name="close" class="i-close" />
+      <span class="sr-only">{n.menu}</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label={n.main} data-nav>
+      <ul class="menu">
+        {menus.map((m) => (
+          <li class="menu-item" data-menu>
+            <button class="menu-trigger" type="button" aria-expanded="false" aria-controls={`menu-${m.id}`}>
+              <span>{m.label}</span>
+              <Icon name="chevron" size={16} class="chev" />
+            </button>
+            <div class={`menu-panel panel-${m.id}`} id={`menu-${m.id}`} hidden>
+              {m.intro && <p class="panel-intro">{m.intro}</p>}
+              <ul class="panel-links">
+                {m.links.map((l) => (
+                  <li>
+                    <a href={l.external ? l.to : at(l.to)} aria-current={l.external ? undefined : here(l.to)} rel={l.external ? 'noopener' : undefined}>
+                      <span class="pl-icon"><Icon name={l.icon} size={20} /></span>
+                      <span class="pl-text"><b>{l.t}</b><small>{l.d}</small></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {m.code && (
+                <form class="panel-code" action={at('/join/')} method="get" data-code-form>
+                  <label for="nav-code">{n.haveCode}</label>
+                  <div class="code-row">
+                    <input id="nav-code" name="c" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="QF6 HBL" />
+                    <button class="btn btn-primary btn-sm" type="submit"><Icon name="arrow" size={18} /><span class="sr-only">{w.rooms.joinBtn}</span></button>
+                  </div>
+                </form>
+              )}
+              {m.foot && <a class="panel-foot" href={at(m.foot.to)}>{m.foot.t}<Icon name="arrow" size={16} /></a>}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="nav-tools">
+        <div class="menu-item lang-item" data-menu>
+          <button class="menu-trigger lang-trigger" type="button" aria-expanded="false" aria-controls="menu-lang">
+            <Icon name="globe" size={18} />
+            <span class="lang-now">{LANG_NAMES[lang]}</span>
+            <span class="sr-only">· {n.language}</span>
+            <Icon name="chevron" size={16} class="chev" />
+          </button>
+          <div class="menu-panel panel-lang" id="menu-lang" hidden>
+            <ul class="lang-list">
+              {LANGS.map((l) => (
+                <li><a href={langHref(l, path)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined} data-lang={l}>{LANG_NAMES[l]}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label={n.theme} title={n.theme}>
+          <Icon name="moon" size={20} class="i-dark" />
+          <Icon name="sun" size={20} class="i-light" />
+        </button>
+        <a class="btn btn-primary btn-sm nav-cta" href={at('/download/')}><Icon name="download" size={18} />{n.download}</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import '../scripts/nav';
+</script>

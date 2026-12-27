@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import StatusBoard from '../components/StatusBoard.vue';
+import { words, type Lang } from '../i18n';
+import { RELAY, release } from '../lib/release';
+import manifest from '../data/manifest.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const w = words(lang);
+const files = release.files.map((f) => ({ platform: f.platform, name: f.name, downloads: f.downloads }));
+const names = { windows: w.platforms.windows, macos: w.platforms.macos, linux: w.platforms.linux, android: w.platforms.android };
+---
+<Base lang={lang} path="/status/" title={w.meta.status} description={w.meta.statusDesc}>
+  <div class="glow-bg">
+    <section class="wrap page-hero">
+      <p class="eyebrow"><Icon name="pulse" size={16} />{w.status.title}</p>
+      <h1>{w.status.title}</h1>
+      <p class="lead">{w.status.lead}</p>
+    </section>
+  </div>
+  <section class="wrap section-tight">
+    <StatusBoard client:load t={w.status} lang={lang} relay={RELAY}
+      latest={{ version: release.version, published: release.published, page: release.page }} files={files} names={names} manifest={manifest as { version: string; expires: number } | null} />
+  </section>
+</Base>

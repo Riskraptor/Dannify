@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by packaging/brand/make_icons.py: change the drawing there. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="20.11" android:translateY="21.03" android:scaleX="0.054054" android:scaleY="0.054054">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M330,302 Q330,270 362,270 L378,271 C452,286 494,350 494,432 L494,716 C494,816 424,896 356,948 Q330,962 330,930 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M362,270 H688 C846,270 962,420 962,610 C962,800 846,950 688,950 H352 C420,892 482,842 562,816 C642,792 702,774 736,744 C776,710 792,660 792,606 C792,546 770,496 730,470 C690,446 622,430 570,400 C500,360 442,290 362,270 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M548,508 C548,492 562,484 575,493 L706,588 C720,598 720,618 706,628 L575,723 C562,732 548,724 548,708 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M146,559 A14,14 0 0 1 174,559 V656 A14,14 0 0 1 146,656 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M193,502 A14,14 0 0 1 221,502 V708 A14,14 0 0 1 193,708 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M240,442 A14,14 0 0 1 268,442 V768 A14,14 0 0 1 240,768 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M986,442 A14,14 0 0 1 1014,442 V768 A14,14 0 0 1 986,768 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M1033,502 A14,14 0 0 1 1061,502 V708 A14,14 0 0 1 1033,708 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M1080,559 A14,14 0 0 1 1108,559 V656 A14,14 0 0 1 1080,656 Z" />
+    </group>
+</vector>

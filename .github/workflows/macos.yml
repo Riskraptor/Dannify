@@ -1,8 +1,7 @@
 # Dannify for Mac (Apple Silicon and Intel), built on GitHub's Mac machines,
 # and the Linux package (.deb), built and tried on a clean Ubuntu.
 #
-# This repository holds no source. The source for a build is handed over
-# sealed (AES-256-GCM) in a draft release only the owner can see, opened here
+# The source for a build is handed over sealed (AES-256-GCM) in a draft release only the owner can see, opened here
 # with the repository secret MAC_SOURCE_KEY, checked against the SHA-256 the
 # owner names, built, and thrown away with the machine. Only the finished,
 # unsigned app leaves: it is signed with the release key on the owner's

@@ -1,0 +1,53 @@
+---
+// One platform on the download page: its files (size, SHA-256, signature)
+// and how to install. Rendered at build time, so it works with no script.
+import Icon from './Icon.astro';
+import { fmt, words, type Lang } from '../i18n';
+import { mb, type File } from '../lib/release';
+
+interface Row { file?: File; label: string; sub?: string; secondary?: boolean }
+interface Props { lang: Lang; id: string; icon: string; name: string; sub: string; rows: Row[]; steps: string[]; note?: string; tvUrl?: string }
+const { lang, id, icon, name, sub, rows, steps, note, tvUrl = '' } = Astro.props;
+const w = words(lang);
+const fill = (s: string, f?: File) => s.replace('{file}', f ? f.name : '…').replace('{url}', tvUrl);
+---
+<article class="platform" id={id}>
+  <div class="platform-head">
+    <span class="pi"><Icon name={icon} /></span>
+    <div><h3>{name}</h3><small>{sub}</small></div>
+  </div>
+  <ul class="files-list">
+    {rows.filter((r) => r.file).map((r) => (
+      <li class:list={['file-row', { secondary: r.secondary }]}>
+        <div class="file-main">
+          <div><span class="fname">{r.label}</span><span class="fsub">{r.sub || r.file!.name}</span></div>
+          <a class:list={['btn', 'btn-sm', r.secondary ? 'btn-ghost' : 'btn-primary']} href={r.file!.url}>
+            <Icon name="download" size={18} />{mb(r.file!.size)}
+          </a>
+        </div>
+        <div class="file-facts">
+          <div class="fact"><span>{w.dl.size}</span><span>{fmt(w.common.versionSize, { v: r.file!.version, size: mb(r.file!.size) })}</span></div>
+          {r.file!.sha256 && (
+            <div class="fact"><span>{w.dl.sha}</span><code title={r.file!.sha256}>{r.file!.sha256}</code>
+              <button class="copy-btn" type="button" data-copy={r.file!.sha256} aria-label={`${w.common.copy} ${w.dl.sha}`} title={w.common.copy}><Icon name="copy" size={16} /></button></div>
+          )}
+          {r.file!.sig && (
+            <div class="fact"><span>{w.dl.signature}</span><a href={r.file!.sig}>{r.file!.name}.dsig</a></div>
+          )}
+          {r.file!.github && r.file!.github !== r.file!.url && (
+            <div class="fact"><span>GitHub</span><a href={r.file!.github} rel="noopener">{r.file!.name}</a></div>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+  {note && <p class="pick-note" style="margin:0" set:html={note} />}
+  <details>
+    <summary>{w.dl.howTitle}</summary>
+    <ol class="steps">{steps.map((s) => <li set:html={fill(s, rows[0]?.file)} />)}</ol>
+  </details>
+</article>
+
+<script>
+  import '../scripts/copy';
+</script>

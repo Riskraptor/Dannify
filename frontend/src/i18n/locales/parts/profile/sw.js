@@ -1,0 +1,30 @@
+export default {
+  profile: {
+    title: 'Wasifu wako',
+    you: 'Wewe',
+    edit: 'Hariri wasifu',
+    section: 'Wasifu',
+    hint: 'Jina na picha yako ndani ya Dannify, kwenye kifaa hiki.',
+    addName: 'Ongeza jina lako',
+    name: 'Jina',
+    namePlaceholder: 'Jina lako',
+    addPicture: 'Ongeza picha',
+    changePicture: 'Badilisha picha',
+    removePicture: 'Ondoa picha',
+    done: 'Sawa',
+    pictureBig: 'Picha hiyo ni kubwa mno. Jaribu nyingine.',
+    pictureType: 'Faili hilo si picha.',
+    pictureFailed: 'Haikuweza kuhifadhi picha. Jaribu tena.',
+    nameFailed: 'Haikuweza kuhifadhi jina lako. Jaribu tena.',
+    likedEmptyText: 'Nyimbo unazopenda zinakuja hapa.',
+    likedEmptySignedOut:
+      'Nyimbo unazopenda zinakuja hapa. Ingia kwa Google ili kuleta pia nyimbo ulizopenda kwenye akaunti yako.',
+    signOutAskText:
+      'Vipakuliwa vyako na nyimbo ulizopenda hapa vinabaki kwenye kifaa hiki. Nyimbo ulizopenda na orodha za akaunti yako zitarudi ukiingia tena.',
+    channel: 'Chaneli',
+    channelHint: 'Chaneli ya akaunti yako ya Google ambayo Dannify inatumia',
+    channelMain: 'Chaneli kuu',
+    channelSwitched: 'Sasa unatumia {name}',
+    channelFailed: 'Haikuweza kubadilisha chaneli. Jaribu tena.',
+  },
+}

@@ -1,0 +1,169 @@
+---
+// The pair page: https://dannify-app.vercel.app/pair/#ABCDEFGHJKLMNPQR, the
+// address in the QR code Dannify shows when adding a device to one's devices.
+// The code is after #, so it never reaches a server: this page reads it in
+// the browser and sends it nowhere (no request, no analytics, no storage).
+// It offers to open Dannify on it (dannify://pair/CODE, or Android's intent
+// with the package), the code to type, and Dannify for whoever lacks it. It
+// never opens the app by itself, so it can never loop.
+//
+// One address for every language: English here, then the visitor's
+// language (?lang=, the one picked before, or the browser's) in the browser,
+// from the words below.
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import { LANGS, href, words } from '../i18n';
+import { PACKAGE, SITE } from '../lib/release';
+
+const w = words('en');
+const p = w.pair;
+// Every language's words for this page, for the browser to choose from.
+const all = Object.fromEntries(
+  LANGS.map((l) => {
+    const x = words(l);
+    return [l, { ...x.pair, getDannify: x.common.getDannify, allDownloads: x.common.allDownloads, android: href(l, '/android/'), download: href(l, '/download/'), docTitle: `${x.pair.title} · Dannify` }];
+  }),
+);
+---
+<Base lang="en" path="/pair/" canonical="/pair/" title={p.title} description={p.desc} noindex autoLang={false} router={false}>
+  <meta slot="head" name="referrer" content="no-referrer" />
+  <script is:inline type="application/json" data-pair-words set:html={JSON.stringify(all)} />
+  <section class="wrap invite">
+    <div class="invite-card pair-card" data-pair data-package={PACKAGE} data-site={SITE}>
+      <Logo size={84} />
+      <div data-pair-has hidden>
+        <h1 data-w="title">{p.title}</h1>
+        <p class="lead" data-w="lead">{p.lead}</p>
+        <p class="pair-label" data-w="codeLabel">{p.codeLabel}</p>
+        <p class="pair-code" data-pair-code></p>
+        <div class="invite-actions">
+          <a class="btn btn-primary btn-lg" href="#" data-pair-open hidden><Icon name="arrow" /><span data-w="open">{p.open}</span></a>
+          <button class="btn btn-ghost" type="button" data-pair-copy><Icon name="copy" size={18} /><span data-pair-copy-words data-w="copy">{p.copy}</span></button>
+        </div>
+        <p class="hint" data-pair-hint data-w="noApp" hidden>{p.noApp}</p>
+        <div class="invite-get">
+          <a class="btn btn-ghost" href={href('en', '/download/')} data-pair-get><Icon name="download" size={18} /><span data-w="getDannify">{w.common.getDannify}</span></a>
+        </div>
+        <div class="invite-steps">
+          <h2 data-w="byHand">{p.byHand}</h2>
+          <ol class="steps" data-pair-steps>{p.steps.map((s) => <li>{s}</li>)}</ol>
+        </div>
+        <p class="pair-private"><Icon name="shield" size={16} /><span data-w="private">{p.private}</span></p>
+      </div>
+      <div data-pair-none>
+        <h1 data-w="none">{p.none}</h1>
+        <p class="lead" data-w="noneText">{p.noneText}</p>
+        <div class="invite-actions">
+          <a class="btn btn-ghost" href={href('en', '/download/')} data-pair-get><Icon name="download" size={18} /><span data-w="getDannify">{w.common.getDannify}</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (function () {
+    var ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var LANGS = ['en', 'fr', 'es', 'pt', 'de', 'sw'];
+    var card = document.querySelector('[data-pair]');
+    if (!card) return;
+    var all = {};
+    try { all = JSON.parse(document.querySelector('[data-pair-words]').textContent || '{}'); } catch (e) {}
+
+    // The visitor's language: ?lang=, the one picked before, or the browser's.
+    var lang = 'en';
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q && LANGS.indexOf(q) > -1) { localStorage.setItem('dn-lang', q); lang = q; }
+      else {
+        var kept = localStorage.getItem('dn-lang');
+        if (kept && LANGS.indexOf(kept) > -1) lang = kept;
+        else {
+          var n = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+          for (var i = 0; i < n.length; i++) { var c = String(n[i]).slice(0, 2).toLowerCase(); if (LANGS.indexOf(c) > -1) { lang = c; break; } }
+        }
+      }
+    } catch (e) {}
+    var w = all[lang] || all.en || {};
+    if (lang !== 'en' && all[lang]) {
+      document.documentElement.lang = lang;
+      if (w.docTitle) document.title = w.docTitle;
+      document.querySelectorAll('[data-w]').forEach(function (el) {
+        var t = w[el.getAttribute('data-w')];
+        if (typeof t === 'string') el.textContent = t;
+      });
+      var steps = document.querySelector('[data-pair-steps]');
+      if (steps && w.steps) {
+        steps.textContent = '';
+        w.steps.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; steps.appendChild(li); });
+      }
+      document.querySelectorAll('[data-pair-get]').forEach(function (a) { a.href = w.download; });
+    }
+
+    // The code, from after # only: typed any way, 16 letters and numbers
+    // with no O, 0, I or 1.
+    var raw = '';
+    try { raw = decodeURIComponent(location.hash.slice(1) || ''); } catch (e) { raw = location.hash.slice(1) || ''; }
+    raw = raw.replace(/[\s-]/g, '').toUpperCase();
+    var code = raw.length === 16 && raw.split('').every(function (ch) { return ALPHABET.indexOf(ch) > -1; }) ? raw : '';
+
+    // The language links keep the code: switching language never loses it.
+    if (code) {
+      document.querySelectorAll('a[data-lang]').forEach(function (a) { a.href = a.getAttribute('href').split('#')[0] + '#' + code; });
+    }
+    if (!code) return;
+
+    card.querySelector('[data-pair-none]').hidden = true;
+    card.querySelector('[data-pair-has]').hidden = false;
+    var shown = code.match(/.{4}/g).join('-');
+    var box = card.querySelector('[data-pair-code]');
+    box.textContent = shown;
+    box.setAttribute('aria-label', (w.codeLabel || 'Code') + ': ' + code.split('').join(' '));
+
+    // Open in Dannify: Android by its intent (to the download page without
+    // it, which never sees the code), elsewhere the app's own link. Not on
+    // iPhone or iPad, where there is no Dannify.
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+    var open = card.querySelector('[data-pair-open]');
+    if (!ios) {
+      var fallback = card.getAttribute('data-site') + (w.android || '/android/');
+      open.href = android
+        ? 'intent://pair/' + code + '#Intent;scheme=dannify;package=' + card.getAttribute('data-package') + ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end'
+        : 'dannify://pair/' + code;
+      open.hidden = false;
+      // Still here a moment later: nothing took it.
+      open.addEventListener('click', function () {
+        var left = false;
+        var away = function () { left = true; };
+        window.addEventListener('blur', away, { once: true });
+        document.addEventListener('visibilitychange', away, { once: true });
+        setTimeout(function () {
+          window.removeEventListener('blur', away);
+          if (!left && document.visibilityState === 'visible') card.querySelector('[data-pair-hint]').hidden = false;
+        }, 1600);
+      });
+    }
+
+    var copy = card.querySelector('[data-pair-copy]');
+    copy.addEventListener('click', function () {
+      var words = copy.querySelector('[data-pair-copy-words]');
+      var was = words.textContent;
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(shown).then(function () {
+        words.textContent = w.copied || 'Copied';
+        setTimeout(function () { words.textContent = was; }, 1800);
+      }, function () {});
+    });
+  })();
+</script>
+
+<style>
+  .pair-card [hidden] { display: none; }
+  .pair-label { margin-bottom: 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
+  .pair-code { margin-bottom: 24px; padding: 14px 10px; border-radius: 16px; background: var(--surface-2); box-shadow: inset 0 0 0 1.5px var(--border-2); font: 800 clamp(19px, 5.6vw, 26px) var(--font-mono); letter-spacing: 0.06em; user-select: all; overflow-wrap: anywhere; }
+  .pair-private { display: flex; align-items: flex-start; justify-content: center; gap: 8px; margin-top: 18px; font-size: 13.5px; color: var(--text-2); text-align: left; }
+  .pair-private :global(svg) { flex-shrink: 0; margin-top: 2px; }
+</style>

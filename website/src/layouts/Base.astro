@@ -1,0 +1,107 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { LANGS, href, words, type Lang } from '../i18n';
+import { SITE } from '../lib/release';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  /** English pages send a visitor to their own language on a first visit. */
+  autoLang?: boolean;
+  router?: boolean;
+  /** The page's own address when it has no language versions (room links). */
+  canonical?: string;
+}
+const { lang, path, title, description, image = '/og/site.png', noindex = false, autoLang = true, router = true, canonical: own } = Astro.props;
+const w = words(lang);
+const fullTitle = title ? `${title} · Dannify` : w.meta.site;
+const desc = description || w.meta.siteDesc;
+const canonical = own ? SITE + own : SITE + href(lang, path);
+const ogImage = image.startsWith('http') ? image : SITE + image;
+---
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {!noindex && LANGS.map((l) => <link rel="alternate" hreflang={l} href={SITE + href(l, path)} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={SITE + href('en', path)} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0b0c0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f8f6" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={jakartaLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <meta property="og:site_name" content="Dannify" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title || 'Dannify'} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title || 'Dannify'} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={ogImage} />
+    <slot name="head" />
+    <script is:inline>
+      // The look before the first paint: the one picked, else the system's.
+      (function () {
+        var d = document.documentElement;
+        function apply() {
+          var s = null;
+          try { s = localStorage.getItem('dn-theme'); } catch (e) {}
+          d.dataset.theme = s === 'light' || s === 'dark' ? s : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        }
+        apply();
+        if (!window.__dnTheme) { window.__dnTheme = 1; document.addEventListener('astro:after-swap', apply); }
+      })();
+    </script>
+    {lang === 'en' && autoLang && (
+      <script is:inline>
+        // ?lang= (old links), the language picked before, or the browser's.
+        (function () {
+          try {
+            var L = ['fr', 'es', 'pt', 'de', 'sw'];
+            var q = new URLSearchParams(location.search).get('lang');
+            var want = null;
+            if (q && (q === 'en' || L.indexOf(q) > -1)) { localStorage.setItem('dn-lang', q); want = q; }
+            else want = localStorage.getItem('dn-lang');
+            if (!want) {
+              var n = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+              for (var i = 0; i < n.length; i++) { var c = String(n[i]).slice(0, 2).toLowerCase(); if (c === 'en' || L.indexOf(c) > -1) { want = c; break; } }
+            }
+            if (want && L.indexOf(want) > -1) location.replace('/' + want + location.pathname + location.hash);
+          } catch (e) {}
+        })();
+      </script>
+    )}
+    {router && <ClientRouter fallback="swap" />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{w.common.skip}</a>
+    <Header lang={lang} path={path} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} path={path} />
+  </body>
+</html>

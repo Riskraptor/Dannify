@@ -1,0 +1,15 @@
+---
+// The files for the platform guess on a page, handed to its script as JSON.
+import { picks, mb } from '../lib/release';
+import { words, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const w = words(Astro.props.lang);
+const slim = (f?: { url: string; size: number; version: string }) => (f ? { url: f.url, size: mb(f.size), version: f.version } : null);
+const data = {
+  windows: slim(picks.windows), macArm: slim(picks.macArm), macIntel: slim(picks.macIntel), linux: slim(picks.linux),
+  apkArm: slim(picks.apkArm), apkX86: slim(picks.apkX86),
+  names: { windows: w.platforms.windows, macos: w.platforms.macos, linux: w.platforms.linux, android: w.platforms.android, tv: w.platforms.tv },
+  downloadFor: w.common.downloadFor, versionSize: w.common.versionSize, ios: w.dl.ios,
+};
+---
+<script is:inline type="application/json" data-dl set:html={JSON.stringify(data)} />

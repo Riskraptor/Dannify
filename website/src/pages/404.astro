@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { words } from '../i18n';
+const w = words('en');
+const links = [
+  ['/', w.common.home], ['/download/', w.nav.download], ['/rooms/', w.nav.rooms], ['/help/', w.nav.help],
+];
+---
+<Base lang="en" path="/404" title={w.meta.notFound} noindex autoLang={false}>
+  <section class="wrap page-hero" style="padding-bottom:80px">
+    <p class="eyebrow">404</p>
+    <h1>{w.meta.notFound}</h1>
+    <p class="lead" style="margin-bottom:28px">{w.common.notFoundText}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      {links.map(([to, t], i) => <a class:list={['btn', i ? 'btn-ghost' : 'btn-primary']} href={to}>{i === 0 && <Icon name="arrow" size={18} />}{t}</a>)}
+    </div>
+  </section>
+</Base>

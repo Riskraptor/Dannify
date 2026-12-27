@@ -1,0 +1,21 @@
+---
+// A listening room with its chat, drawn: what is playing, who is in, a few
+// messages with a reply and a reaction, and what members may do.
+import Icon from './Icon.astro';
+import { words, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const m = words(Astro.props.lang).mock;
+---
+<div class="room-mock" aria-hidden="true">
+  <div class="rm-top">
+    <img src="/screenshots/art.webp" alt="" width="46" height="46" loading="lazy" decoding="async" />
+    <div><b>Melanin (feat. Patoranking)</b><small>Sauti Sol</small></div>
+    <span class="rm-live"><span class="eq"><i></i><i></i><i></i></span>{m.people}</span>
+  </div>
+  <div class="rm-msgs">
+    <div class="msg"><span class="av" style="background:#7cf0b0">A</span><div class="bubble"><small>Amina</small>{m.msg1}<span class="react"><Icon name="heart" size={12} /></span></div></div>
+    <div class="msg me"><div class="bubble">{m.msg2}</div></div>
+    <div class="msg"><span class="av" style="background:#f6c86b">W</span><div class="bubble"><small>Wanjiru</small>{m.msg3}</div></div>
+  </div>
+  <div class="rm-foot"><span>{m.typing}</span><span>{m.allowed}</span></div>
+</div>

@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.vercel/
+.astro/
+# Written by scripts/prepare.mjs at every build
+src/data/release.json
+src/data/manifest.json
+src/data/relay.json
+public/latest.json
+public/update.json
+public/update.json.dsig
+public/dl/
+public/og/
+public/apple-touch-icon.png
+public/icon-512.png
+
+.vercel
+.env*

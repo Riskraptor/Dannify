@@ -1,0 +1,43 @@
+---
+// A real screenshot of Dannify on a phone, in a drawn phone. The pictures are
+// public/screenshots/52/phone-<name>-{320,640}.webp: the phone's own status
+// bar is cut away and a plain one drawn here instead (no notifications, no
+// names). Its size follows the width the layout gives it.
+interface Props {
+  name: string;
+  alt: string;
+  /** Light screenshots get a dark status bar. */
+  tone?: 'dark' | 'light';
+  /** The width it is shown at, for the browser's pick of the two sizes. */
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { name, alt, tone = 'dark', sizes = '280px', eager = false, class: cls = '' } = Astro.props;
+const src = (w: number) => `/screenshots/52/phone-${name}-${w}.webp`;
+---
+<div class:list={['ph', cls]} data-tone={tone}>
+  <div class="ph-body">
+    <div class="ph-screen">
+      <img
+        src={src(640)}
+        srcset={`${src(320)} 320w, ${src(640)} 640w`}
+        sizes={sizes}
+        width="640"
+        height="1375"
+        alt={alt}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+        decoding="async"
+      />
+      <span class="ph-sb" aria-hidden="true">
+        <b>12:30</b>
+        <i class="ph-cam"></i>
+        <span class="ph-ic">
+          <svg viewBox="0 0 16 12"><path d="M1 11h2.2V8.2H1zM4.6 11h2.2V6.2H4.6zM8.2 11h2.2V4H8.2zM11.8 11H14V1.6h-2.2z" fill="currentColor" /></svg>
+          <svg viewBox="0 0 22 12"><rect x="0.8" y="0.8" width="17.6" height="10.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".55" /><rect x="2.6" y="2.6" width="11.6" height="6.8" rx="1.3" fill="currentColor" /><rect x="19.4" y="4" width="1.8" height="4" rx=".9" fill="currentColor" opacity=".55" /></svg>
+        </span>
+      </span>
+    </div>
+  </div>
+</div>

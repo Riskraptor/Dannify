@@ -1,0 +1,49 @@
+---
+import Logo from './Logo.astro';
+import { LANGS, LANG_NAMES, href, langHref, words, type Lang } from '../i18n';
+import { ISSUES, SPONSOR, release } from '../lib/release';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const w = words(lang);
+const at = (to: string) => href(lang, to);
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href={at('/')}><Logo size={28} /><span>Dannify</span></a>
+      <p>{w.footer.tagline}</p>
+      <p class="muted">{w.footer.made}</p>
+    </div>
+    <nav aria-label={w.footer.product}>
+      <h2>{w.footer.product}</h2>
+      <ul>
+        <li><a href={at('/#features')}>{w.nav.features}</a></li>
+        <li><a href={at('/download/')}>{w.nav.download}</a></li>
+        <li><a href={at('/android/')}>{w.platforms.android}</a></li>
+        <li><a href={at('/rooms/')}>{w.nav.rooms}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label={w.footer.helpCol}>
+      <h2>{w.footer.helpCol}</h2>
+      <ul>
+        <li><a href={at('/help/')}>{w.nav.helpQ}</a></li>
+        <li><a href={at('/status/')}>{w.nav.helpStatus}</a></li>
+        <li><a href={ISSUES} rel="noopener">{w.nav.helpReport}</a></li>
+        <li><a href={release.releases} rel="noopener">{w.footer.releases}</a></li>
+        <li><a href={SPONSOR} rel="noopener">{w.footer.support}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label={w.nav.language}>
+      <h2>{w.nav.language}</h2>
+      <ul class="footer-langs">
+        {LANGS.map((l) => (
+          <li><a href={langHref(l, path)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined} data-lang={l}>{LANG_NAMES[l]}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-base">
+    <p>© 2026 Dannify · {w.common.version.replace('{v}', release.version)}</p>
+  </div>
+</footer>

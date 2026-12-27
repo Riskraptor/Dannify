@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home screen's player: Dannify's colours, and from Android 12 the
+     phone's own (its wallpaper's), so it sits with the other widgets. -->
+<resources>
+    <color name="widget_bg">@android:color/system_neutral1_50</color>
+    <color name="widget_text">@android:color/system_neutral1_900</color>
+    <color name="widget_text_soft">@android:color/system_neutral2_700</color>
+    <color name="widget_accent">@android:color/system_accent1_600</color>
+    <color name="widget_on_accent">@android:color/system_accent1_0</color>
+    <color name="widget_track">#1F000000</color>
+    <color name="widget_cover_empty">@android:color/system_accent1_500</color>
+</resources>

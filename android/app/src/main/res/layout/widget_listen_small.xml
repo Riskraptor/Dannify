@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Listen widget at one cell: the button alone (ListenWidget.kt). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_outline"
+    android:clipToOutline="true">
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_bg_shape"
+        android:tint="@color/widget_bg"
+        android:importantForAccessibility="no" />
+    <FrameLayout
+        android:id="@+id/tap"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="8dp"
+        android:contentDescription="@string/widget_listen_label">
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center"
+            android:background="@drawable/widget_play_bg"
+            android:padding="15dp"
+            android:src="@drawable/ic_widget_listen"
+            android:tint="@color/widget_on_accent"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+</FrameLayout>

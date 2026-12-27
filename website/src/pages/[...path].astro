@@ -1,0 +1,27 @@
+---
+// Every static page, in every language: /, /download/, /android/, /rooms/,
+// /help/, /status/, and the same under /fr/, /es/, /pt/, /de/ and /sw/.
+import Home from '../views/Home.astro';
+import Download from '../views/Download.astro';
+import Android from '../views/Android.astro';
+import Rooms from '../views/Rooms.astro';
+import Help from '../views/Help.astro';
+import Status from '../views/Status.astro';
+import { LANGS, type Lang } from '../i18n';
+
+const VIEWS = { '': Home, download: Download, android: Android, rooms: Rooms, help: Help, status: Status } as const;
+type Page = keyof typeof VIEWS;
+
+export function getStaticPaths() {
+  const pages = ['', 'download', 'android', 'rooms', 'help', 'status'] as const;
+  return LANGS.flatMap((lang) =>
+    pages.map((page) => ({
+      params: { path: [lang === 'en' ? '' : lang, page].filter(Boolean).join('/') || undefined },
+      props: { lang, page },
+    })),
+  );
+}
+const { lang, page } = Astro.props as { lang: Lang; page: Page };
+const View = VIEWS[page];
+---
+<View lang={lang} />

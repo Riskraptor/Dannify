@@ -1,0 +1,28 @@
+---
+// Dannify's 5.2 home screen widgets, drawn: the player (here at its wide
+// size, with the bigger buttons), the one that is all cover, and Name that song.
+import Icon from './Icon.astro';
+import { words, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const n = words(Astro.props.lang).news;
+---
+<div class="widgets" aria-hidden="true">
+  <div class="wg wg-player">
+    <img src="/screenshots/art.webp" alt="" width="390" height="390" loading="lazy" decoding="async" />
+    <div class="wg-meta"><b>Melanin</b><small>Sauti Sol</small></div>
+    <div class="wg-ctrl">
+      <span><svg viewBox="0 0 24 24"><path d="M7 6v12M18 6.8v10.4a.8.8 0 0 1-1.2.7L9.6 12.7a.8.8 0 0 1 0-1.4l7.2-5.2a.8.8 0 0 1 1.2.7z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg></span>
+      <span class="wg-play"><svg viewBox="0 0 24 24"><rect x="7" y="5.5" width="3.4" height="13" rx="1.2" fill="currentColor" /><rect x="13.6" y="5.5" width="3.4" height="13" rx="1.2" fill="currentColor" /></svg></span>
+      <span><svg viewBox="0 0 24 24"><path d="M17 6v12M6 6.8v10.4a.8.8 0 0 0 1.2.7l7.2-5.2a.8.8 0 0 0 0-1.4L7.2 6.1A.8.8 0 0 0 6 6.8z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg></span>
+    </div>
+    <div class="wg-bar"><i></i></div>
+  </div>
+  <div class="wg wg-cover">
+    <img src="/screenshots/art.webp" alt="" width="390" height="390" loading="lazy" decoding="async" />
+    <span class="wg-mini-play"><svg viewBox="0 0 24 24"><path d="M8 5.8v12.4a.9.9 0 0 0 1.4.8l9.4-6.2a.9.9 0 0 0 0-1.6L9.4 5A.9.9 0 0 0 8 5.8z" fill="currentColor" /></svg></span>
+  </div>
+  <div class="wg wg-name">
+    <span class="wg-ring"><Icon name="wave" size={26} /></span>
+    <b>{n.nameT}</b>
+  </div>
+</div>

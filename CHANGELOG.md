@@ -4,6 +4,88 @@ What changed in each release of Dannify. The newest is at the top. Every
 release, with its downloads, is on the [releases
 page](https://github.com/Riskraptor/Dannify/releases).
 
+## 5.3.1
+
+Songs that wouldn't start play again, and Dannify asks the internet much less.
+
+- **Fixed:** a song that wouldn't start when YouTube's quick way of giving it
+  failed: the slower way of getting it works again, and it never hands the
+  player something that isn't the music; reloading one song's lyrics no longer
+  forgets every other song's.
+- **Lighter on your data and on YouTube:** coming back to Dannify no longer
+  reloads your whole library when nothing in it changed; the same song,
+  album or lyrics asked for twice at once is looked up once; albums and
+  artists you opened stay ready after searching; settings from Dannify are
+  checked less often and still arrive the moment they change.
+- **Listening together** goes through the new room service first.
+
+## 5.3.0
+
+A profile of your own, likes that need no account, playlists your way, and a
+radio that always starts.
+
+- **Your own profile:** your name and picture across the app, signed in or not.
+- **Likes without an account:** the heart works for everyone; Liked Songs are
+  kept in Dannify, and go to your Google account too when signed in.
+- **Playlists your way:** a cover of your own, and sorting by title, artist,
+  recently added or length, with your own order kept.
+- **Pick your channel** when your Google account has more than one.
+- **Fixed:** "can't find the song" when starting a radio from your library, the
+  queue or history (also on a device you control); the like button doing
+  nothing when signed out.
+
+## 5.2.0 · fix 2 (5.2.0.2)
+
+Easier to find, smoother to use.
+
+- **Identify song, Radio and Podcasts on Home,** a tap each ("Name that song"
+  is now "Identify song"); a **sound sheet** in three tabs that fit one screen;
+  a **bottom bar** the player slides into smoothly; tips and "type the name"
+  when a song can't be identified.
+- **Fixed:** "No lyrics found" before a new song's lyrics had loaded; Downloaded
+  twice in Your Library; the same line on two "Your music lately" cards.
+
+## 5.2.0 · fix 1 (5.2.0.1)
+
+Smoother lyrics and a lighter player on phones.
+
+- **Fixed:** lyrics that stuttered as each line came in on a phone (the lines
+  around the one sung fade now, sharp, instead of blurring); a long-held word
+  jumping off the line; a hitch as the player opened; "Playing on this phone"
+  said twice in the devices sheet.
+
+## 5.2.0
+
+A whole new look on your phone, name any song you hear, live radio and
+podcasts, a finer equalizer, lyrics that move, and everything faster.
+
+- **A whole new look on your phone:** a glass bar that tucks away as you
+  scroll, a player that grows out of the mini player, bigger controls, and the
+  cover's colours all through Dannify; pure black, or a palette from your
+  wallpaper.
+- **Name that song,** by your phone or your computer listening, then played;
+  on a phone also from Quick Settings, a widget and the icon's long press.
+- **Live radio** near you and around the world, with the song on air, that
+  keeps playing with Dannify closed, and any station added by its link;
+  **podcasts** that carry on where you stopped.
+- **A finer equalizer:** 15 bands, sounds for Afrobeats, Amapiano, Bongo Flava
+  and more, your headphones evened out, and remixes such as slowed + reverb.
+- **Lyrics that move:** six looks, more songs timed word by word, and a
+  readable line under lyrics in other scripts.
+- **New widgets:** the player in six sizes, a cover widget, and one that names
+  the song around you.
+- **Faster** artist pages, search, first start and next song; **updates** that
+  pick the quickest server and never start over.
+- **A volume slider on your phone,** Home's shelves that swipe, Your Library
+  as one page, and Your devices in plain words.
+- **Updates always on, on a phone:** setting up asks once for permission to
+  install Dannify's updates, and waits until it is given. A sharper icon.
+- **Fixed:** a pale block over the lyrics with some looks; a pale cover greying
+  the dark player; a TV's screensaver stopping the music; room codes under the
+  keyboard; the same song twice in Jump back in; long station names filling
+  the player; Home's charts on the wrong country at first start; a phone's
+  sound sheet with no way out but Back; a shelf on Home twice.
+
 ## 5.1.0
 
 Your devices that stay in touch, music that starts sooner and rides out a bad

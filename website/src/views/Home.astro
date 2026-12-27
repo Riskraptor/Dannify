@@ -1,0 +1,297 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PhoneShot from '../components/PhoneShot.astro';
+import RoomMock from '../components/RoomMock.astro';
+import WidgetMock from '../components/WidgetMock.astro';
+import PodcastMock from '../components/PodcastMock.astro';
+import DevicesMock from '../components/DevicesMock.astro';
+import DlData from '../components/DlData.astro';
+import { LANGS, LANG_NAMES, fmt, href, words, type Lang } from '../i18n';
+import { file, mb, news, release } from '../lib/release';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const w = words(lang);
+const h = w.home;
+const n = w.news;
+const f = w.features;
+const p = w.platforms;
+const at = (to: string) => href(lang, to);
+const v = news.short;
+const devices = [
+  { os: 'windows', name: p.windows, to: '/download/#windows' },
+  { os: 'macos', name: p.macos, to: '/download/#macos' },
+  { os: 'linux', name: p.linux, to: '/download/#linux' },
+  { os: 'android', name: p.android, to: '/android/' },
+  { os: 'tv', name: p.tv, to: '/android/#tv' },
+];
+const cards = [
+  { os: 'windows', name: p.windows, sub: p.windowsSub, f: file('windows'), to: '/download/#windows' },
+  { os: 'macos', name: p.macos, sub: p.macosSub, f: file('macos', 'arm64'), to: '/download/#macos' },
+  { os: 'linux', name: p.linux, sub: '.deb · 64-bit', f: file('linux'), to: '/download/#linux' },
+  { os: 'android', name: p.android, sub: p.androidSub, f: file('android', 'arm64'), to: '/android/' },
+];
+const faqs = [w.help.groups[0].qs[0], w.help.groups[2].qs[0], w.help.groups[2].qs[1], w.help.groups[0].qs[2]];
+const minis = [
+  [h.special, h.specialT], [h.paste, h.pasteT], [h.desk, h.deskT],
+  [h.upd, h.updT], [h.light, h.lightT], [h.free, h.freeT],
+];
+const presets = ['Afrobeats', 'Amapiano', 'Bongo Flava', 'Gospel'];
+const AUTOEQ = 'https://github.com/jaakkopasanen/AutoEq';
+const credit = fmt(n.eqCredit, { autoeq: `<a href="${AUTOEQ}" rel="noopener">AutoEq</a>` });
+// Phone pictures: shown up to about 300px wide.
+const phoneSizes = '(min-width: 980px) 300px, (min-width: 600px) 260px, 62vw';
+---
+<Base lang={lang} path="/">
+  <DlData lang={lang} />
+
+  <!-- Hero -->
+  <div class="glow-bg hero-bg">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <a class="eyebrow eyebrow-new" href="#new"><span class="dot"></span>{fmt(news.out ? h.eyebrow : h.eyebrowSoon, { v })}<Icon name="arrow" size={15} /></a>
+        <h1 id="hero-title" set:html={h.title} />
+        <p class="lead">{h.lead}</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href={at('/download/')} data-hero-get>
+            <Icon name="download" /><span data-hero-words>{w.common.downloadDannify}</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#new"><Icon name="sparkle" />{h.seeNew}</a>
+        </div>
+        <p class="hero-meta" data-hero-meta>{fmt(w.common.version, { v: release.version })}</p>
+        <ul class="platform-row" aria-label={h.otherDevices}>
+          {devices.map((d) => (
+            <li><a href={at(d.to)} data-os={d.os}><Icon name={d.os} size={18} />{d.name}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="hero-stage">
+        <PhoneShot name="player" alt={h.altPlayer} class="hs-back" sizes="(min-width: 980px) 250px, 46vw" eager />
+        <PhoneShot name="home" alt={h.altPhone} class="hs-front" sizes="(min-width: 980px) 290px, 54vw" eager />
+        <div class="float f-named" aria-hidden="true">
+          <span class="fl-i"><Icon name="wave" size={18} /></span>
+          <span><small>{h.floatNamed}</small><b>Beautiful Things</b></span>
+        </div>
+        <div class="float f-air" aria-hidden="true">
+          <span class="fl-i fl-live"><span class="eq"><i></i><i></i><i></i></span></span>
+          <span><small>{n.onAir}</small><b>Kiss FM 100</b></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- What's new -->
+  <section class="section news" id="new" aria-labelledby="new-title">
+    <div class="wrap">
+      <div class="head center">
+        <p class="eyebrow"><Icon name="sparkle" size={16} />Dannify {v}</p>
+        <h2 id="new-title">{fmt(news.out ? n.title : n.soonTitle, { v })}</h2>
+        <p>{n.lead}</p>
+      </div>
+
+      <article class="look" id="look" aria-labelledby="look-title">
+        <div class="look-copy">
+          <span class="ti"><Icon name="palette" size={20} /></span>
+          <h3 id="look-title">{n.lookT}</h3>
+          <p>{n.lookD}</p>
+        </div>
+        <ul class="trio">
+          <li><PhoneShot name="cover" alt={n.altCover} sizes={phoneSizes} /><span class="cap">{n.lookCover}</span></li>
+          <li><PhoneShot name="black" alt={n.altBlack} sizes={phoneSizes} /><span class="cap">{n.lookBlack}</span></li>
+          <li><PhoneShot name="wall" alt={n.altWall} sizes={phoneSizes} /><span class="cap">{n.lookWall}<small>{n.lookWallNote}</small></span></li>
+        </ul>
+      </article>
+
+      <article class="feature" id="name-that-song" aria-labelledby="name-title">
+        <div class="feature-copy">
+          <span class="ti"><Icon name="wave" size={20} /></span>
+          <h3 id="name-title">{n.nameT}</h3>
+          <p class="big">{n.nameD}</p>
+          <ul class="chips">{n.nameWays.map((x) => <li>{x}</li>)}</ul>
+          <p class="fine">{n.nameNote}</p>
+        </div>
+        <div class="feature-art pair">
+          <PhoneShot name="listen" tone="light" alt={n.altListen} class="pair-a" sizes={phoneSizes} />
+          <PhoneShot name="named" alt={n.altNamed} class="pair-b" sizes={phoneSizes} />
+        </div>
+      </article>
+
+      <div class="duo" id="radio">
+        <article class="tile tile-radio" aria-labelledby="radio-title">
+          <div class="tile-copy">
+            <span class="ti"><Icon name="radio" size={20} /></span>
+            <h3 id="radio-title">{n.radioT}</h3>
+            <p>{n.radioD}</p>
+          </div>
+          <div class="radio-art">
+            <div class="window">
+              <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img src="/screenshots/52/desk-radio-640.webp" srcset="/screenshots/52/desk-radio-640.webp 640w, /screenshots/52/desk-radio-1100.webp 1100w" sizes="(min-width: 1180px) 540px, (min-width: 860px) 45vw, 88vw" width="1100" height="747" alt={n.altRadio} loading="lazy" decoding="async" />
+            </div>
+            <div class="float f-air2" aria-hidden="true">
+              <span class="fl-i fl-live"><span class="eq"><i></i><i></i><i></i></span></span>
+              <span><small>{n.onAir}</small><b>Classic 105</b></span>
+            </div>
+          </div>
+        </article>
+        <article class="tile tile-pod" id="podcasts" aria-labelledby="pod-title">
+          <div class="tile-copy">
+            <span class="ti"><Icon name="mic" size={20} /></span>
+            <h3 id="pod-title">{n.podT}</h3>
+            <p>{n.podD}</p>
+          </div>
+          <div class="tile-art"><PodcastMock lang={lang} /></div>
+        </article>
+      </div>
+
+      <article class="feature flip" id="sound" aria-labelledby="sound-title">
+        <div class="feature-copy">
+          <span class="ti"><Icon name="sliders" size={20} /></span>
+          <h3 id="sound-title">{n.eqT}</h3>
+          <p class="big">{n.eqD}</p>
+          <ul class="chips chips-eq">{presets.map((x, i) => <li class:list={{ on: i === 0 }}>{x}</li>)}</ul>
+          <ul class="facts">
+            <li><Icon name="headphones" size={20} /><span>{n.eqPhones} <span class="fine" set:html={credit} /></span></li>
+            <li><Icon name="wave" size={20} /><span>{n.eqFx}</span></li>
+          </ul>
+        </div>
+        <div class="feature-art solo">
+          <PhoneShot name="eq" tone="light" alt={n.altEq} sizes={phoneSizes} />
+        </div>
+      </article>
+
+      <article class="feature" id="lyrics" aria-labelledby="lyrics-title">
+        <div class="feature-copy">
+          <span class="ti"><Icon name="lyrics" size={20} /></span>
+          <h3 id="lyrics-title">{n.lyricsT}</h3>
+          <p class="big">{n.lyricsD}</p>
+          <p class="sing" aria-hidden="true">{n.lyricsLine.split(' ').map((x, i) => <span style={`--i:${i}`}>{x} </span>)}</p>
+          <ul class="facts">
+            <li><Icon name="sparkle" size={20} /><span>{n.lyricsLooks}</span></li>
+            <li><Icon name="lyrics" size={20} /><span>{n.lyricsWord}</span></li>
+            <li><Icon name="translate" size={20} /><span>{n.lyricsRoman} <span class="roman" lang="ko">사랑해요</span> <span class="fine">saranghaeyo</span></span></li>
+          </ul>
+        </div>
+        <div class="feature-art">
+          <div class="window lyr-window">
+            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="/screenshots/52/desk-lyrics-560.webp" srcset="/screenshots/52/desk-lyrics-560.webp 560w, /screenshots/52/desk-lyrics-880.webp 880w" sizes="(min-width: 1180px) 540px, (min-width: 900px) 45vw, 90vw" width="880" height="465" alt={n.altLyrics} loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </article>
+
+      <article class="feature flip" id="widgets" aria-labelledby="widgets-title">
+        <div class="feature-copy">
+          <span class="ti"><Icon name="widgets" size={20} /></span>
+          <h3 id="widgets-title">{n.widgetsT}</h3>
+          <p class="big">{n.widgetsD}</p>
+          <a class="link-arrow" href={at('/android/')}>{w.meta.android}<Icon name="arrow" size={16} /></a>
+        </div>
+        <div class="feature-art"><WidgetMock lang={lang} /></div>
+      </article>
+
+      <div class="also">
+        <h3>{n.alsoTitle}</h3>
+        <ul>
+          {n.also.map(([t, d], i) => (
+            <li><span class="ti"><Icon name={['volume', 'home', 'devices'][i]} size={18} /></span><span><b>{t}</b><span>{d}</span></span></li>
+          ))}
+        </ul>
+        {news.out && <a class="link-arrow" href={release.page} rel="noopener">{n.notes}<Icon name="external" size={16} /></a>}
+      </div>
+    </div>
+  </section>
+
+  <!-- Everything else -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="features-title">{h.allTitle}</h2>
+        <p>{h.featuresSub}</p>
+      </div>
+      <div class="bento">
+        <article class="tile t-devices" id="devices">
+          <div class="tile-copy"><span class="ti"><Icon name="devices" size={20} /></span><h3>{f.devices}</h3><p>{h.devicesT}</p></div>
+          <div class="tile-art"><DevicesMock lang={lang} /></div>
+        </article>
+        <article class="tile t-stats" id="stats">
+          <div class="tile-copy"><span class="ti"><Icon name="chart" size={20} /></span><h3>{f.stats}</h3><p>{h.statsT}</p></div>
+          <div class="tile-art peek"><PhoneShot name="story" alt={h.altStats} sizes="(min-width: 720px) 240px, 62vw" /></div>
+        </article>
+        <article class="tile t-search" id="search">
+          <div class="tile-copy"><span class="ti"><Icon name="search" size={20} /></span><h3>{f.search}</h3><p>{h.searchT}</p></div>
+          <div class="search-mock" aria-hidden="true"><Icon name="search" size={18} /><span>Sauti Sol</span><i></i></div>
+        </article>
+        <article class="tile t-offline" id="offline">
+          <div class="tile-copy"><span class="ti"><Icon name="offline" size={20} /></span><h3>{f.offline}</h3><p>{h.offlineT}</p></div>
+        </article>
+        <article class="tile t-android" id="android">
+          <div class="tile-copy"><span class="ti"><Icon name="android" size={20} /></span><h3>{f.android}</h3><p>{h.androidT}</p><a class="link-arrow" href={at('/android/')}>{w.meta.android}<Icon name="arrow" size={16} /></a></div>
+        </article>
+        <article class="tile t-langs tile-langs" id="languages">
+          <div class="tile-copy"><span class="ti"><Icon name="globe" size={20} /></span><h3>{f.langs}</h3><p>{h.langsT}</p></div>
+          <ul class="langs">{LANGS.map((l) => <li lang={l}>{LANG_NAMES[l]}</li>)}</ul>
+        </article>
+      </div>
+      <h3 class="sr-only">{h.moreTitle}</h3>
+      <div class="minis">
+        {minis.map(([t, d]) => <div class="mini"><b>{t}</b><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" id="rooms" aria-labelledby="rooms-band">
+    <div class="wrap">
+      <div class="band">
+        <div class="band-grid">
+          <div>
+            <p class="eyebrow"><Icon name="users" size={16} />{h.roomsEyebrow}</p>
+            <h2 id="rooms-band">{h.roomsTitle}</h2>
+            <p class="lead">{h.roomsText}</p>
+            <ol class="steps">{h.roomsSteps.map((s) => <li>{s}</li>)}</ol>
+            <a class="btn btn-primary" href={at('/rooms/')}>{h.roomsCta}<Icon name="arrow" size={18} /></a>
+          </div>
+          <RoomMock lang={lang} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="get" aria-labelledby="get-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="get-title">{h.dlTitle}</h2>
+        <p>{h.dlText}</p>
+      </div>
+      <div class="get-grid">
+        {cards.map((c) => (
+          <a class="get-card" href={at(c.to)}>
+            <span class="gi"><Icon name={c.os} /></span>
+            <span class="gt"><b>{c.name}</b><small>{c.sub}</small>
+              {c.f && <small class="gv">{fmt(w.common.versionSize, { v: c.f.version, size: mb(c.f.size) })}</small>}
+            </span>
+            <Icon name="arrow" size={18} class="ga" />
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:22px"><a class="link-arrow" href={at('/download/#all')}>{w.nav.dlAll}<Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="head"><h2 id="faq-title">{h.faqTitle}</h2></div>
+      <div class="faq" style="max-width:820px">
+        {faqs.map(([q, a]) => (
+          <details><summary>{q}<Icon name="chevron" size={20} /></summary><div set:html={a} /></details>
+        ))}
+      </div>
+      <p style="margin-top:22px"><a class="link-arrow" href={at('/help/')}>{h.faqMore}<Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/hero';
+</script>

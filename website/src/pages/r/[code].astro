@@ -1,0 +1,89 @@
+---
+// A room's link: https://dannify-app.vercel.app/r/QF6HBL. Rendered on each
+// request (the only page that is), so chat apps' link previews, which run no
+// script, see "Join my Dannify room" and the code. With Dannify installed on
+// Android the link opens the app before this page loads (App Links); here
+// the page offers to open Dannify, and Dannify itself for whoever lacks it.
+// It never redirects by itself, so it can never loop.
+export const prerender = false;
+
+import Base from '../../layouts/Base.astro';
+import Logo from '../../components/Logo.astro';
+import Icon from '../../components/Icon.astro';
+import DlData from '../../components/DlData.astro';
+import { fmt, href, pick, words } from '../../i18n';
+import { PACKAGE, SITE } from '../../lib/release';
+
+// Six characters from ABCDEFGHJKLMNPQRSTUVWXYZ23456789 (no 0, O, 1 or I), any case.
+const code = String(Astro.params.code || '').toUpperCase();
+const valid = /^[A-HJ-NP-Z2-9]{6}$/.test(code);
+const lang = pick(Astro.request.headers.get('accept-language'), Astro.url.searchParams.get('lang'));
+const w = words(lang);
+const r = w.room;
+const ua = Astro.request.headers.get('user-agent') || '';
+const android = /Android/i.test(ua);
+const ios = /iPhone|iPad|iPod/i.test(ua);
+// An invite may say when it ends (?e=<seconds>, as the app writes it).
+const ends = Number(Astro.url.searchParams.get('e') || 0);
+const ended = ends > 1e9 && ends * 1000 < Date.now();
+
+// The app's own link: dannify://join/CODE (Android handles it already; the
+// desktop installers register the same scheme).
+const appLink = `dannify://join/${code}`;
+const fallback = `${SITE}${href(lang, '/android/')}?room=${code}`;
+const intent = `intent://join/${code}#Intent;scheme=dannify;package=${PACKAGE};S.browser_fallback_url=${encodeURIComponent(fallback)};end`;
+const spaced = `${code.slice(0, 3)} ${code.slice(3)}`;
+
+if (!valid) Astro.response.status = 404;
+// Personal to each visitor (language, device): kept by the browser only.
+Astro.response.headers.set('Cache-Control', 'private, max-age=60');
+Astro.response.headers.set('Vary', 'Accept-Language, User-Agent');
+Astro.response.headers.set('X-Robots-Tag', 'noindex');
+---
+<Base lang={lang} path={`/r/${code}`} canonical={`/r/${valid ? code : ''}`} title={valid ? r.title : r.none}
+  description={valid ? fmt(r.desc, { code: spaced }) : r.noneText} image="/og/room.png" noindex autoLang={false}>
+  <DlData lang={lang} />
+  <section class="wrap invite">
+    <div class="invite-card" data-room={valid ? code : ''} data-android={android ? '1' : ''}>
+      <Logo size={84} />
+      {valid ? (
+        <>
+          <h1>{r.title}</h1>
+          <p class="lead">{r.lead}</p>
+          {ended && <p class="ended">{r.ended}</p>}
+          <div class="code-boxes" role="img" aria-label={`${r.codeLabel}: ${code.split('').join(' ')}`}>
+            {code.split('').map((c) => <span aria-hidden="true">{c}</span>)}
+          </div>
+          <div class="invite-actions">
+            {!ios && (
+              <a class="btn btn-primary btn-lg" href={android ? intent : appLink} data-open><Icon name="play" />{r.open}</a>
+            )}
+            <button class="btn btn-ghost" type="button" data-copy-code={code} data-copied={r.copied}><Icon name="copy" size={18} /><span data-copy-words>{r.copy}</span></button>
+          </div>
+          <p class="hint" data-hint hidden>{r.noApp}</p>
+          <div class="invite-get">
+            <a class="btn btn-ghost" href={href(lang, '/download/')} data-room-get><Icon name="download" size={18} /><span data-room-get-words>{w.common.getDannify}</span></a>
+            <a class="muted" href={href(lang, '/download/#all')}>{w.common.allDownloads}</a>
+          </div>
+          <div class="invite-steps">
+            <h2>{r.byHand}</h2>
+            <ol class="steps">{r.steps.map((s) => <li>{s}</li>)}</ol>
+          </div>
+        </>
+      ) : (
+        <>
+          <h1>{r.none}</h1>
+          <p class="lead">{r.noneText}</p>
+          <div class="invite-actions">
+            <a class="btn btn-primary" href={href(lang, '/rooms/#join')}>{w.nav.roomsJoin}</a>
+            <a class="btn btn-ghost" href={href(lang, '/download/')}>{w.common.getDannify}</a>
+          </div>
+        </>
+      )}
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../../scripts/room';
+</script>

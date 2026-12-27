@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2 x 1 or 2 x 2: the cover, and play on it. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_outline"
+    android:clipToOutline="true">
+    <!-- Behind everything: the cover's colours, blurred, or the theme's own. -->
+    <ImageView
+        android:id="@+id/bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/widget_bg_shape"
+        android:importantForAccessibility="no" />
+    <!-- Darker towards the bottom, so white words read on any cover. -->
+    <ImageView
+        android:id="@+id/scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_scrim"
+        android:visibility="gone"
+        android:importantForAccessibility="no" />
+    <FrameLayout
+        android:id="@+id/song"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="10dp">
+        <ImageView
+            android:id="@+id/play"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:padding="15dp"
+            android:src="@drawable/ic_widget_play"
+            android:tint="@color/widget_on_accent"
+            android:background="@drawable/widget_play_bg"
+            android:layout_gravity="end|bottom"
+            android:contentDescription="@string/widget_play" />
+    </FrameLayout>
+</FrameLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the share sheet may read: the one picture being shared (Share.kt).
+     And, before Android 10, a room's file saved on the phone, opened from
+     its notification (FileSave.kt). -->
+<paths>
+    <cache-path name="shared" path="shared/" />
+    <external-path name="saved-pictures" path="Pictures/Dannify/" />
+    <external-path name="saved-downloads" path="Download/Dannify/" />
+    <external-files-path name="saved-own-pictures" path="Pictures/Dannify/" />
+    <external-files-path name="saved-own-downloads" path="Download/Dannify/" />
+</paths>

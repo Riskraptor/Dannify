@@ -1,0 +1,21 @@
+diff --git a/rooms/server.py b/rooms/server.py
+index 38b13d4..3e794b9 100644
+--- a/rooms/server.py
++++ b/rooms/server.py
+@@ -1049,10 +1049,15 @@ class Relay:
+ 
+         path = request.path.split('?')[0]
+         if path == '/health':
+-            response = connection.respond(200, '{"ok": true}\n')
++            # Public numbers for the website's status page: whether the relay
++            # is up, how many apps are on their live line, how many rooms are
++            # open. Nothing that names anyone; /stats stays the owner's.
++            body = {'ok': True, 'apps': len(self.apps), 'rooms': len(self.rooms)}
++            response = connection.respond(200, json.dumps(body) + '\n')
+             del response.headers['Content-Type']
+             response.headers['Content-Type'] = 'application/json'
+             response.headers['Cache-Control'] = 'no-store'
++            response.headers['Access-Control-Allow-Origin'] = '*'
+             return response
+         token = os.environ.get(STATS_TOKEN, '').strip()
+         if path != '/stats' or not token:

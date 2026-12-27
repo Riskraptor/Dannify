@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- A television too (Android TV, Google TV, Fire TV): it has no touch
+         screen and needs none, and its launcher lists the app. -->
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <!-- Name that song listens through it, but a phone or TV without one
+         still gets the app (asking for the microphone would require one). -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Name that song: a few seconds of the music nearby, only while its
+         listening screen shows, asked for the first time it is used (Mic.kt).
+         The WebView's microphone also needs the audio settings permission
+         (granted at install, nothing is asked). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Awake enough to fetch the next song with the screen off, while playing. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Small patterns felt in the hand for play, pause, skip and like (Screen.kt). -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Songs being saved, an update being fetched, a listening room: kept
+         going with the app put away (Ongoing.kt). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Updates, fetched and checked against the release key by the app. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- An update Dannify installed itself, installs the next one without
+         asking again (Android 12 on): Android asks the first time only. -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+    <!-- Dannify's own notifications: a new version is ready, and updated,
+         tap to open (UpdateNotice.kt); a message the page asks for, such as
+         a word in a listening room, which can be answered from there
+         (MessageNotice.kt); and, quietly, songs or an update on their way, or
+         a room Dannify is in, while it is put away (Ongoing.kt). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- A picture or file from a listening room's chat, saved into the phone's
+         public folders: asked for before Android 10 only (FileSave.kt). -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <!-- The twice-daily look for an update, kept across a restart. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:name=".DannifyApp"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:banner="@drawable/tv_banner"
+        android:theme="@style/Theme.Dannify.Starting"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:networkSecurityConfig="@xml/network_security"
+        android:supportsRtl="true"
+        android:largeHeap="true"
+        android:enableOnBackInvokedCallback="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|layoutDirection|locale">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+            <!-- "Share to Dannify" from YouTube, YouTube Music, Spotify, a browser. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- Offered for opening YouTube, YouTube Music and Spotify links. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="music.youtube.com" />
+                <data android:host="www.youtube.com" />
+                <data android:host="youtube.com" />
+                <data android:host="m.youtube.com" />
+                <data android:host="youtu.be" />
+                <data android:host="open.spotify.com" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="spotify" />
+            </intent-filter>
+            <!-- An invite to a listening room: dannify://join/ABCDEF, which the
+                 website's join page opens, and the page's own address. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="dannify" android:host="join" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="riskraptor.github.io" android:pathPrefix="/Dannify/join" />
+            </intent-filter>
+            <!-- An invite as the app shares it: https://dannify.kavangi.co.ke/r/ABC234?e=…
+                 (the website's own domain since 2026-10-28; 5.0.0 shared
+                 https://dannify-app.vercel.app/r/…, still taken), opened
+                 straight in Dannify. The website's
+                 /.well-known/assetlinks.json names the release key, so Android
+                 checks it once and asks no one; a debug build (another key)
+                 is offered beside the browser instead. Handed to the page like
+                 the links above (android_take_link). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="dannify.kavangi.co.ke" android:pathPrefix="/r/" />
+                <data android:scheme="https" android:host="dannify-app.vercel.app" android:pathPrefix="/r/" />
+            </intent-filter>
+            <!-- Adding this phone to the person's devices: dannify://pair/<code>,
+                 which the website's pair page opens, and that page itself
+                 (https://dannify.kavangi.co.ke/pair/#<code>, or the first
+                 address, dannify-app.vercel.app), verified the
+                 same way. Handed to the page like the links above. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="dannify" android:host="pair" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="dannify.kavangi.co.ke" android:pathPrefix="/pair" />
+                <data android:scheme="https" android:host="dannify-app.vercel.app" android:pathPrefix="/pair" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SignInActivity"
+            android:exported="false"
+            android:label="@string/sign_in_title"
+            android:theme="@style/Theme.Dannify.SignIn" />
+
+        <!-- A picture handed to the share sheet (Share.kt). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/share_paths" />
+        </provider>
+
+        <!-- The home screen's player (PlayerWidget.kt). -->
+        <receiver
+            android:name=".PlayerWidget"
+            android:exported="false"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_player_info" />
+        </receiver>
+
+        <!-- The home screen's cover: the picture fills it (PlayerWidget.kt). -->
+        <receiver
+            android:name=".CoverWidget"
+            android:exported="false"
+            android:label="@string/widget_cover_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_cover_info" />
+        </receiver>
+
+        <!-- Name that song from the home screen (ListenWidget.kt). -->
+        <receiver
+            android:name=".ListenWidget"
+            android:exported="false"
+            android:label="@string/widget_listen_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_listen_info" />
+        </receiver>
+
+        <!-- And from Quick Settings, over any app (ListenWidget.kt). -->
+        <service
+            android:name=".ListenTile"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_listen"
+            android:label="@string/widget_listen_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".PlaybackService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+
+        <!-- Songs, an update, a listening room: going on out of sight (Ongoing.kt). -->
+        <service
+            android:name=".OngoingService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- A reply typed into a room's message notification (MessageNotice.kt). -->
+        <receiver
+            android:name=".RoomReply"
+            android:exported="false" />
+
+        <receiver
+            android:name=".InstallResult"
+            android:exported="false" />
+
+        <!-- Updated: after an update Dannify installed, the way back into it
+             (UpdateNotice.afterUpdate). Sent by Android to this app alone. -->
+        <receiver
+            android:name=".PackageReplaced"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- A look for an update with the app closed (UpdateCheck.kt), in a
+             process of its own so the backend is not started for it. -->
+        <service
+            android:name=".UpdateCheck"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:process=":check" />
+    </application>
+</manifest>

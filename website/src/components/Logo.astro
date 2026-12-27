@@ -1,0 +1,13 @@
+---
+// The neon "D" mark (frontend/src/assets/dannify-small.svg in the app).
+interface Props { size?: number; class?: string }
+const { size = 32, class: cls = '' } = Astro.props;
+---
+<svg class:list={['logo', cls]} width={size} height={size} viewBox="0 0 1254 1254" aria-hidden="true" focusable="false">
+  <path d="M284.5,26.12 H969.5 A258.38,258.38 0 0 1 1227.88,284.5 V969.5 A258.38,258.38 0 0 1 969.5,1227.88 H284.5 A258.38,258.38 0 0 1 26.12,969.5 V284.5 A258.38,258.38 0 0 1 284.5,26.12 Z" fill="#07120D" stroke="#34E57D" stroke-width="52.25"/>
+  <g transform="translate(-79.94,-47.95) scale(1.10647)">
+    <path d="M362,270 H688 C846,270 962,420 962,610 C962,800 846,950 688,950 H352 C420,892 482,842 562,816 C642,792 702,774 736,744 C776,710 792,660 792,606 C792,546 770,496 730,470 C690,446 622,430 570,400 C500,360 442,290 362,270 Z" fill="#3BEA80"/>
+    <path d="M330,302 Q330,270 362,270 L378,271 C452,286 494,350 494,432 L494,716 C494,816 424,896 356,948 Q330,962 330,930 Z" fill="#3BEA80"/>
+    <path d="M548,508 C548,492 562,484 575,493 L706,588 C720,598 720,618 706,628 L575,723 C562,732 548,724 548,708 Z" fill="#9BF7B8"/>
+  </g>
+</svg>

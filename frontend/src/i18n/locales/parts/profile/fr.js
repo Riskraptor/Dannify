@@ -1,0 +1,30 @@
+export default {
+  profile: {
+    title: 'Votre profil',
+    you: 'Vous',
+    edit: 'Modifier le profil',
+    section: 'Profil',
+    hint: 'Votre nom et votre photo dans Dannify, sur cet appareil.',
+    addName: 'Ajoutez votre nom',
+    name: 'Nom',
+    namePlaceholder: 'Votre nom',
+    addPicture: 'Ajouter une photo',
+    changePicture: 'Changer de photo',
+    removePicture: 'Retirer la photo',
+    done: 'OK',
+    pictureBig: 'Cette image est trop lourde. Essayez-en une autre.',
+    pictureType: 'Ce fichier n’est pas une image.',
+    pictureFailed: 'Impossible d’enregistrer la photo. Réessayez.',
+    nameFailed: 'Impossible d’enregistrer votre nom. Réessayez.',
+    likedEmptyText: 'Les titres que vous aimez arrivent ici.',
+    likedEmptySignedOut:
+      'Les titres que vous aimez arrivent ici. Connectez-vous avec Google pour retrouver aussi les titres aimés de votre compte.',
+    signOutAskText:
+      'Vos téléchargements et les titres aimés ici restent sur cet appareil. Les titres aimés et les playlists de votre compte reviennent quand vous vous reconnectez.',
+    channel: 'Chaîne',
+    channelHint: 'La chaîne de votre compte Google que Dannify utilise',
+    channelMain: 'Chaîne principale',
+    channelSwitched: 'Vous utilisez maintenant {name}',
+    channelFailed: 'Impossible de changer de chaîne. Réessayez.',
+  },
+}

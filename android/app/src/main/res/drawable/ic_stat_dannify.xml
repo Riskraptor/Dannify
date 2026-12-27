@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by packaging/brand/make_icons.py: change the drawing there. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <group android:translateX="-7" android:translateY="-5.94" android:scaleX="0.029412" android:scaleY="0.029412">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M330,302 Q330,270 362,270 L378,271 C452,286 494,350 494,432 L494,716 C494,816 424,896 356,948 Q330,962 330,930 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M362,270 H688 C846,270 962,420 962,610 C962,800 846,950 688,950 H352 C420,892 482,842 562,816 C642,792 702,774 736,744 C776,710 792,660 792,606 C792,546 770,496 730,470 C690,446 622,430 570,400 C500,360 442,290 362,270 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M548,508 C548,492 562,484 575,493 L706,588 C720,598 720,618 706,628 L575,723 C562,732 548,724 548,708 Z" />
+    </group>
+</vector>

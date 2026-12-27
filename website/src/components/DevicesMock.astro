@@ -1,0 +1,24 @@
+---
+// Your devices, drawn: the music on the TV, controlled from this phone.
+import Icon from './Icon.astro';
+import { words, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const m = words(Astro.props.lang).mock;
+---
+<div class="dev-mock" aria-hidden="true">
+  <div class="dev-row on">
+    <span class="dev-i"><Icon name="tv" size={20} /></span>
+    <span class="dev-t"><b>{m.tv}</b><small><span class="eq"><i></i><i></i><i></i></span>{m.playing} · Melanin</small></span>
+  </div>
+  <div class="dev-row">
+    <span class="dev-i"><Icon name="laptop" size={20} /></span>
+    <span class="dev-t"><b>{m.laptop}</b><small>{m.ready}</small></span>
+  </div>
+  <div class="dev-row">
+    <span class="dev-i"><Icon name="android" size={20} /></span>
+    <span class="dev-t"><b>{m.phone}</b><small>{m.thisOne}</small></span>
+  </div>
+  <div class="dev-acts">
+    <span class="on">{m.control}</span><span>{m.move}</span><span>{m.here}</span>
+  </div>
+</div>

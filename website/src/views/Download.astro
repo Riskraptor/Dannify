@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PlatformCard from '../components/PlatformCard.astro';
+import DownloadPicker from '../components/DownloadPicker.vue';
+import { fmt, href, words, type Lang } from '../i18n';
+import { file, picks, release } from '../lib/release';
+import { pickerWords, tvUrl } from '../lib/picker';
+
+interface Props { lang: Lang; mode?: 'all' | 'android' }
+const { lang } = Astro.props;
+const w = words(lang);
+const dl = w.dl;
+const p = w.platforms;
+const at = (to: string) => href(lang, to);
+const macNote = file('macos', 'arm64') && file('macos', 'arm64')!.version !== release.version ? fmt(dl.macVersion, { v: file('macos', 'arm64')!.version }) : undefined;
+---
+<Base lang={lang} path="/download/" title={w.meta.download} description={w.meta.downloadDesc}>
+  <div class="glow-bg">
+    <section class="wrap page-hero">
+      <p class="eyebrow"><span class="dot"></span>{fmt(w.common.version, { v: release.version })}</p>
+      <h1>{dl.title}</h1>
+      <p class="lead">{dl.sub}</p>
+    </section>
+  </div>
+
+  <section class="wrap section-tight pick-slot" aria-label={dl.forYou}>
+    <script is:inline>
+      // Which kind of device, before the picker appears, so its room is kept.
+      (function (s) {
+        var u = navigator.userAgent || '';
+        s.dataset.os = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'ios'
+          : /Android/i.test(u) ? 'android' : /Mac OS X/.test(u) ? 'macos' : 'other';
+      })(document.currentScript.parentElement);
+    </script>
+    <DownloadPicker client:load mode="all" picks={picks} t={pickerWords(lang)} />
+  </section>
+
+  <section class="wrap section" id="all" aria-labelledby="all-title">
+    <div class="head"><h2 id="all-title">{dl.allTitle}</h2><p>{dl.notYours}</p></div>
+    <div class="platforms">
+      <PlatformCard lang={lang} id="windows" icon="windows" name={p.windows} sub={p.windowsSub}
+        rows={[{ file: file('windows'), label: p.windows, sub: file('windows')?.name }]} steps={dl.howWindows} note={dl.winArm} />
+      <PlatformCard lang={lang} id="macos" icon="macos" name={p.macos} sub={p.macosSub}
+        rows={[
+          { file: file('macos', 'arm64'), label: p.appleSilicon, sub: 'M1, M2, M3, M4 · ' + (file('macos', 'arm64')?.name ?? '') },
+          { file: file('macos', 'x64'), label: p.intel, sub: file('macos', 'x64')?.name, secondary: true },
+        ]} steps={dl.howMac} note={macNote} />
+      <PlatformCard lang={lang} id="linux" icon="linux" name={p.linux} sub={p.linuxSub}
+        rows={[{ file: file('linux'), label: 'Debian package (.deb)', sub: file('linux')?.name }]} steps={dl.howLinux} />
+      <PlatformCard lang={lang} id="android" icon="android" name={p.android} sub={p.androidSub}
+        rows={[
+          { file: file('android', 'arm64'), label: dl.phones, sub: dl.phonesSub },
+          { file: file('android', 'x86_64'), label: dl.otherPhones, sub: dl.otherPhonesSub, secondary: true },
+        ]} steps={dl.howAndroid} note={dl.unsure} />
+      <PlatformCard lang={lang} id="tv" icon="tv" name={p.tv} sub={p.tvSub}
+        rows={[{ file: file('android', 'arm64'), label: p.tv, sub: dl.phonesSub }]} steps={dl.howTv} tvUrl={tvUrl} note={w.android.tv64} />
+      <article class="platform" id="ios">
+        <div class="platform-head"><span class="pi"><Icon name="ios" /></span><div><h3>{p.ios}</h3><small>{p.iosSub}</small></div></div>
+        <p class="muted">{w.help.groups[0].qs[3][1]}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section-tight" id="verify" aria-labelledby="verify-title">
+    <div class="verify">
+      <div>
+        <h2 id="verify-title" style="font-size:26px;margin-bottom:10px;display:flex;gap:10px;align-items:center"><Icon name="shield" />{dl.verifyTitle}</h2>
+        <p style="color:var(--text-2);max-width:760px">{dl.verifyText}</p>
+      </div>
+      <div class="cmds">
+        <div><b>Windows</b><code>Get-FileHash .\{file('windows')?.name}</code></div>
+        <div><b>macOS</b><code>shasum -a 256 {file('macos', 'arm64')?.name}</code></div>
+        <div><b>Linux</b><code>sha256sum {file('linux')?.name}</code></div>
+      </div>
+      <div class="key"><Icon name="key" size={18} /><span>{dl.verifyKey}</span><code>{release.key}</code></div>
+      <p><a class="link-arrow" href={release.releases} rel="noopener">{dl.older}<Icon name="external" size={16} /></a></p>
+    </div>
+  </section>
+
+  <section class="wrap section-tight" id="android-help" aria-labelledby="ah-title">
+    <div class="head"><h2 id="ah-title">{dl.aTitle}</h2><p>{dl.a64}</p></div>
+    <div class="note-grid">
+      <div class="note"><h3><Icon name="download" />{dl.aUnknown}</h3><p>{dl.aUnknownT}</p></div>
+      <div class="note"><h3><Icon name="shield" />{dl.aProtect}</h3><p>{dl.aProtectT}</p></div>
+      <div class="note"><h3><Icon name="help" />{dl.aCant}</h3><p>{dl.aCantT}</p></div>
+    </div>
+    <p style="margin-top:22px"><a class="link-arrow" href={at('/help/#install')}>{w.nav.helpInstall}<Icon name="arrow" size={16} /></a></p>
+  </section>
+</Base>

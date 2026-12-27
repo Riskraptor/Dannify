@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PhoneShot from '../components/PhoneShot.astro';
+import DownloadPicker from '../components/DownloadPicker.vue';
+import { href, words, type Lang } from '../i18n';
+import { picks } from '../lib/release';
+import { pickerWords, tvUrl } from '../lib/picker';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const w = words(lang);
+const a = w.android;
+const dl = w.dl;
+const at = (to: string) => href(lang, to);
+---
+<Base lang={lang} path="/android/" title={w.meta.android} description={w.meta.androidDesc}>
+  <div class="glow-bg">
+    <section class="wrap page-hero split" style="padding-bottom:40px">
+      <div>
+        <p class="eyebrow"><Icon name="android" size={16} />{a.eyebrow}</p>
+        <h1>{a.title}</h1>
+        <p class="lead" style="margin-bottom:22px">{a.lead}</p>
+        <ul class="check-list" style="margin-bottom:24px">{a.perks.map((x) => <li>{x}</li>)}</ul>
+        <p class="muted">{a.req}</p>
+      </div>
+      <div class="android-stage">
+        <PhoneShot name="home" alt={w.home.altPhone} sizes="(min-width: 900px) 300px, 64vw" eager />
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap section-tight" aria-label={dl.forYou} id="get">
+    <p class="pick-note" data-invited hidden style="margin:0 0 16px" data-words={a.invited}>
+      <span></span> <a class="link-arrow" href="#" data-invite-link>{a.invitedOpen}</a>
+    </p>
+    <DownloadPicker client:load mode="android" picks={picks} t={pickerWords(lang)} />
+    <div class="qr" style="margin-top:18px">
+      <img src="/android/qr.svg" alt="" width="112" height="112" loading="lazy" />
+      <p>{a.scan}</p>
+    </div>
+  </section>
+
+  <section class="wrap section-tight" id="install" aria-labelledby="install-title">
+    <div class="head"><h2 id="install-title">{dl.aTitle}</h2><p>{dl.a64}</p></div>
+    <div class="note-grid">
+      <div class="note"><h3><Icon name="download" />{dl.aUnknown}</h3><p>{dl.aUnknownT}</p></div>
+      <div class="note"><h3><Icon name="shield" />{dl.aProtect}</h3><p>{dl.aProtectT}</p></div>
+      <div class="note"><h3><Icon name="help" />{dl.aCant}</h3><p>{dl.aCantT}</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section-tight" id="tv" aria-labelledby="tv-title">
+    <div class="band">
+      <div class="band-grid">
+        <div>
+          <p class="eyebrow"><Icon name="tv" size={16} />{w.platforms.tvSub}</p>
+          <h2 id="tv-title">{a.tvTitle}</h2>
+          <p class="lead">{a.tvSub}</p>
+          <ol class="steps">{dl.howTv.map((s) => <li set:html={s.replace('{url}', tvUrl)} />)}</ol>
+          <p class="muted" style="margin-top:18px">{a.tv64}</p>
+        </div>
+        <div class="card" style="padding:26px">
+          <h3 style="font-size:20px;margin-bottom:10px;display:flex;gap:10px;align-items:center"><Icon name="link" />{a.linksTitle}</h3>
+          <p style="color:var(--text-2);margin-bottom:18px">{a.linksText}</p>
+          <a class="link-arrow" href={at('/rooms/')}>{w.nav.roomsWhat}<Icon name="arrow" size={16} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Sent here by a room link on a phone without Dannify (?room=CODE): the
+  // invite, to open again once Dannify is installed.
+  document.addEventListener('astro:page-load', () => {
+    const box = document.querySelector<HTMLElement>('[data-invited]');
+    const code = String(new URLSearchParams(location.search).get('room') || '').toUpperCase();
+    if (!box || !/^[A-HJ-NP-Z2-9]{6}$/.test(code)) return;
+    box.querySelector('span')!.textContent = (box.dataset.words || '').replace('{code}', `${code.slice(0, 3)} ${code.slice(3)}`);
+    box.querySelector<HTMLAnchorElement>('[data-invite-link]')!.href = `/r/${code}`;
+    box.hidden = false;
+  });
+</script>

@@ -1,0 +1,30 @@
+export default {
+  profile: {
+    title: 'Ihr Profil',
+    you: 'Ihr Profil',
+    edit: 'Profil bearbeiten',
+    section: 'Profil',
+    hint: 'Ihr Name und Bild in Dannify, auf diesem Gerät.',
+    addName: 'Namen hinzufügen',
+    name: 'Name',
+    namePlaceholder: 'Ihr Name',
+    addPicture: 'Bild hinzufügen',
+    changePicture: 'Bild ändern',
+    removePicture: 'Bild entfernen',
+    done: 'Fertig',
+    pictureBig: 'Das Bild ist zu groß. Versuchen Sie ein anderes.',
+    pictureType: 'Diese Datei ist kein Bild.',
+    pictureFailed: 'Das Bild wurde nicht gespeichert. Versuchen Sie es noch einmal.',
+    nameFailed: 'Der Name wurde nicht gespeichert. Versuchen Sie es noch einmal.',
+    likedEmptyText: 'Songs, die Ihnen gefallen, landen hier.',
+    likedEmptySignedOut:
+      'Songs, die Ihnen gefallen, landen hier. Melden Sie sich mit Google an, um auch die Likes Ihres Kontos mitzunehmen.',
+    signOutAskText:
+      'Ihre Downloads und die hier gemochten Songs bleiben auf diesem Gerät. Die Likes und Playlists Ihres Kontos kommen zurück, wenn Sie sich wieder anmelden.',
+    channel: 'Kanal',
+    channelHint: 'Welchen Kanal Ihres Google-Kontos Dannify verwendet',
+    channelMain: 'Hauptkanal',
+    channelSwitched: 'Jetzt als {name}',
+    channelFailed: 'Der Kanal wurde nicht gewechselt. Versuchen Sie es noch einmal.',
+  },
+}

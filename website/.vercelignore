@@ -1,0 +1,19 @@
+# Made on Vercel's own build (scripts/prepare.mjs and astro build), never
+# uploaded from here: the download mirror alone is hundreds of megabytes.
+node_modules
+dist
+.astro
+.vercel
+public/dl
+public/og
+public/latest.json
+public/update.json
+public/update.json.dsig
+public/apple-touch-icon.png
+public/icon-512.png
+src/data/release.json
+src/data/manifest.json
+src/data/relay.json
+handoff
+.env.local
+.env*.local

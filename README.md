@@ -137,15 +137,28 @@ use it:
 
 ## Source code
 
-Dannify's source code is not public. This repository holds Dannify's
-releases, its website, this page and the list of changes; the app itself is
-only published as the downloads above.
+All of Dannify's code is here to read:
+
+| Folder | What it is |
+| --- | --- |
+| [Backend](Backend) | The app's own server: search, playing, the library, lyrics, updates |
+| [frontend](frontend) | The interface, the same on every platform |
+| [android](android) | The Android and TV app |
+| [installer](installer), [packaging](packaging) | The Windows setup, and how every platform is built, signed and published |
+| [rooms](rooms) | The relay listening rooms and devices go through |
+| [control](control) | The owner's site: notices, switches and required updates |
+| [report-server](report-server) | Where problem reports can be sent |
+| [website](website) | [dannify-app.vercel.app](https://dannify-app.vercel.app) |
+
+How to run it from source is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md),
+and how to help is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
-Dannify is free to download and use, but it is not open source: all rights
-are reserved. The details are in [LICENSE](LICENSE). Versions before 4.13.0
-were released under the MIT licence.
+Dannify is free to download and use, and its code is here to read, but it is
+not open source: all rights are reserved. The details are in
+[LICENSE](LICENSE). Versions before 4.13.0 were released under the MIT
+licence.
 
 Components made by others keep their own licences, listed in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

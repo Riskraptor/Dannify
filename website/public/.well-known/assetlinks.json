@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.dannify",
+      "sha256_cert_fingerprints": [
+        "28:74:91:60:89:93:C6:DB:3A:69:7D:53:EE:13:70:18:56:6D:7C:9F:F4:5E:B1:E2:F7:93:ED:F8:EE:C4:06:E9"
+      ]
+    }
+  }
+]

@@ -1,0 +1,26 @@
+---
+// /join/?c=CODE (or ?code=CODE, or #CODE): the invite links Dannify wrote
+// before the room pages moved to /r/CODE. Sends the visitor there at once,
+// keeping when the invite ends (&e=); with no code, the rooms page.
+import Base from '../layouts/Base.astro';
+import { words } from '../i18n';
+const w = words('en');
+---
+<Base lang="en" path="/join/" title={w.room.title} noindex autoLang={false} router={false}>
+  <section class="wrap invite">
+    <div class="invite-card">
+      <h1>{w.room.title}</h1>
+      <p class="lead" data-join-msg>{w.room.lead}</p>
+      <a class="btn btn-primary" href="/rooms/#join">{w.nav.roomsJoin}</a>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var raw = (q.get('c') || q.get('code') || location.hash.slice(1) || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      var e = q.get('e');
+      if (/^[A-HJ-NP-Z2-9]{6}$/.test(raw)) location.replace('/r/' + raw + (e && /^\d{9,11}$/.test(e) ? '?e=' + e : ''));
+      else if (raw || q.has('c') || q.has('code')) document.querySelector('[data-join-msg]').textContent = 'This invite has no room code. Ask for the link again.';
+    })();
+  </script>
+</Base>

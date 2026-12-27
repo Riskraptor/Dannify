@@ -1,0 +1,1335 @@
+@import './assets/fonts/fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Design tokens
+   Every colour is a space-separated RGB triplet so Tailwind opacity
+   modifiers work (`bg-tint/5`). Themes flip via [data-theme] on <html>.
+   ========================================================================== */
+:root,
+[data-theme='dannify-dark'] {
+  color-scheme: dark;
+  --c-app: 8 8 10;
+  --c-panel: 18 18 21;
+  --c-raised: 27 27 32;
+  --c-elev: 37 37 43;
+  --c-fg: 240 240 243;
+  --c-tint: 255 255 255;
+  --c-accent: 26 208 92;
+  --c-accent-hover: 46 224 111;
+  --c-accent-fg: 3 22 10;
+  --c-danger: 242 109 109;
+  --c-warn: 245 184 61;
+  --shadow-pop: 0 14px 44px rgb(0 0 0 / 0.55), 0 2px 10px rgb(0 0 0 / 0.35);
+  --shadow-card: 0 8px 26px rgb(0 0 0 / 0.4);
+  --scroll-thumb: rgb(255 255 255 / 0.17);
+  --scroll-thumb-hover: rgb(255 255 255 / 0.32);
+}
+
+/* Pure black (model/theme.js): any dark palette's panels on black, what is
+   raised on them a shade lighter, for OLED screens. */
+html[data-black][data-mode='dark'] {
+  --c-app: 0 0 0;
+  --c-panel: 0 0 0;
+  --c-raised: 18 18 20;
+  --c-elev: 28 28 32;
+}
+
+[data-theme='dannify-light'] {
+  color-scheme: light;
+  --c-app: 231 233 237;
+  --c-panel: 255 255 255;
+  --c-raised: 243 244 246;
+  --c-elev: 255 255 255;
+  --c-fg: 20 22 26;
+  --c-tint: 0 0 0;
+  /* Dark enough for green text at 4.5:1 on every surface here, tinted tiles
+     included, and for white text on green; the lighter green it replaced
+     managed 3.1. */
+  --c-accent: 14 121 53;
+  --c-accent-hover: 11 104 45;
+  --c-accent-fg: 255 255 255;
+  --c-danger: 220 76 76;
+  --c-warn: 200 138 18;
+  --shadow-pop: 0 14px 44px rgb(15 20 30 / 0.16), 0 2px 8px rgb(15 20 30 / 0.08);
+  --shadow-card: 0 8px 26px rgb(15 20 30 / 0.12);
+  --scroll-thumb: rgb(0 0 0 / 0.2);
+  --scroll-thumb-hover: rgb(0 0 0 / 0.36);
+}
+
+/* --- Extra themes ---------------------------------------------------------
+   Each one is a single low-saturation hue for the neutrals plus an accent
+   from a different part of the wheel, so the app reads as tinted charcoal
+   rather than coloured. Every pairing that carries meaning was measured
+   rather than eyeballed: body text is at least 7:1 on its surface, the
+   accent at least 3:1, and text on the accent at least 4.5:1. All seven
+   pass. See packaging notes if you add another.
+   -------------------------------------------------------------------------- */
+
+[data-theme='dannify-graphite'] {
+  color-scheme: dark;
+  --c-app: 12 14 17;
+  --c-panel: 22 25 30;
+  --c-raised: 32 36 43;
+  --c-elev: 43 48 56;
+  --c-fg: 233 237 243;
+  --c-tint: 255 255 255;
+  --c-accent: 88 166 255;
+  --c-accent-hover: 120 186 255;
+  --c-accent-fg: 4 16 32;
+  --c-danger: 242 109 109;
+  --c-warn: 245 184 61;
+  --shadow-pop: 0 14px 44px rgb(0 0 0 / 0.55), 0 2px 10px rgb(0 0 0 / 0.35);
+  --shadow-card: 0 8px 26px rgb(0 0 0 / 0.4);
+  --scroll-thumb: rgb(255 255 255 / 0.17);
+  --scroll-thumb-hover: rgb(255 255 255 / 0.32);
+}
+
+[data-theme='dannify-ember'] {
+  color-scheme: dark;
+  --c-app: 17 12 10;
+  --c-panel: 28 21 18;
+  --c-raised: 40 31 26;
+  --c-elev: 53 41 34;
+  --c-fg: 245 238 232;
+  --c-tint: 255 244 235;
+  --c-accent: 255 150 60;
+  --c-accent-hover: 255 172 98;
+  --c-accent-fg: 38 18 2;
+  --c-danger: 242 109 109;
+  --c-warn: 245 184 61;
+  --shadow-pop: 0 14px 44px rgb(0 0 0 / 0.55), 0 2px 10px rgb(0 0 0 / 0.35);
+  --shadow-card: 0 8px 26px rgb(0 0 0 / 0.4);
+  --scroll-thumb: rgb(255 255 255 / 0.17);
+  --scroll-thumb-hover: rgb(255 255 255 / 0.32);
+}
+
+[data-theme='dannify-orchid'] {
+  color-scheme: dark;
+  --c-app: 14 10 18;
+  --c-panel: 24 18 31;
+  --c-raised: 35 27 44;
+  --c-elev: 47 37 58;
+  --c-fg: 240 234 246;
+  --c-tint: 250 240 255;
+  --c-accent: 214 116 255;
+  --c-accent-hover: 226 147 255;
+  --c-accent-fg: 28 6 40;
+  --c-danger: 242 109 109;
+  --c-warn: 245 184 61;
+  --shadow-pop: 0 14px 44px rgb(0 0 0 / 0.55), 0 2px 10px rgb(0 0 0 / 0.35);
+  --shadow-card: 0 8px 26px rgb(0 0 0 / 0.4);
+  --scroll-thumb: rgb(255 255 255 / 0.17);
+  --scroll-thumb-hover: rgb(255 255 255 / 0.32);
+}
+
+[data-theme='dannify-deepsea'] {
+  color-scheme: dark;
+  --c-app: 7 14 20;
+  --c-panel: 14 24 33;
+  --c-raised: 22 35 47;
+  --c-elev: 31 47 61;
+  --c-fg: 230 240 247;
+  --c-tint: 235 248 255;
+  --c-accent: 45 212 191;
+  --c-accent-hover: 80 226 208;
+  --c-accent-fg: 2 28 25;
+  --c-danger: 242 109 109;
+  --c-warn: 245 184 61;
+  --shadow-pop: 0 14px 44px rgb(0 0 0 / 0.55), 0 2px 10px rgb(0 0 0 / 0.35);
+  --shadow-card: 0 8px 26px rgb(0 0 0 / 0.4);
+  --scroll-thumb: rgb(255 255 255 / 0.17);
+  --scroll-thumb-hover: rgb(255 255 255 / 0.32);
+}
+
+[data-theme='dannify-sand'] {
+  color-scheme: light;
+  --c-app: 238 232 222;
+  --c-panel: 253 250 245;
+  --c-raised: 246 241 233;
+  --c-elev: 255 253 249;
+  --c-fg: 38 31 24;
+  --c-tint: 40 28 12;
+  --c-accent: 160 76 16;
+  --c-accent-hover: 140 64 12;
+  --c-accent-fg: 255 250 244;
+  --c-danger: 220 76 76;
+  --c-warn: 200 138 18;
+  --shadow-pop: 0 14px 44px rgb(15 20 30 / 0.16), 0 2px 8px rgb(15 20 30 / 0.08);
+  --shadow-card: 0 8px 26px rgb(15 20 30 / 0.12);
+  --scroll-thumb: rgb(0 0 0 / 0.2);
+  --scroll-thumb-hover: rgb(0 0 0 / 0.36);
+}
+
+/* Four more, measured the same way (text 12:1 or better on every surface,
+   accent 5:1 or better, text on the accent 5.4:1 or better). */
+[data-theme='dannify-aurora'] {
+  color-scheme: dark;
+  --c-app: 9 10 20;
+  --c-panel: 17 19 36;
+  --c-raised: 26 29 52;
+  --c-elev: 36 40 68;
+  --c-fg: 236 238 250;
+  --c-tint: 236 240 255;
+  --c-accent: 129 140 248;
+  --c-accent-hover: 160 168 251;
+  --c-accent-fg: 8 10 36;
+  --c-danger: 242 109 109;
+  --c-warn: 245 184 61;
+  --shadow-pop: 0 14px 44px rgb(0 0 0 / 0.55), 0 2px 10px rgb(0 0 0 / 0.35);
+  --shadow-card: 0 8px 26px rgb(0 0 0 / 0.4);
+  --scroll-thumb: rgb(255 255 255 / 0.17);
+  --scroll-thumb-hover: rgb(255 255 255 / 0.32);
+}
+
+[data-theme='dannify-rose'] {
+  color-scheme: dark;
+  --c-app: 16 10 13;
+  --c-panel: 27 18 22;
+  --c-raised: 39 27 32;
+  --c-elev: 52 37 43;
+  --c-fg: 246 236 240;
+  --c-tint: 255 240 246;
+  --c-accent: 251 113 150;
+  --c-accent-hover: 252 145 173;
+  --c-accent-fg: 40 6 16;
+  --c-danger: 242 109 109;
+  --c-warn: 245 184 61;
+  --shadow-pop: 0 14px 44px rgb(0 0 0 / 0.55), 0 2px 10px rgb(0 0 0 / 0.35);
+  --shadow-card: 0 8px 26px rgb(0 0 0 / 0.4);
+  --scroll-thumb: rgb(255 255 255 / 0.17);
+  --scroll-thumb-hover: rgb(255 255 255 / 0.32);
+}
+
+[data-theme='dannify-forest'] {
+  color-scheme: dark;
+  --c-app: 8 14 11;
+  --c-panel: 15 24 19;
+  --c-raised: 23 35 28;
+  --c-elev: 32 47 38;
+  --c-fg: 232 243 236;
+  --c-tint: 236 255 244;
+  --c-accent: 132 204 22;
+  --c-accent-hover: 163 224 70;
+  --c-accent-fg: 14 26 2;
+  --c-danger: 242 109 109;
+  --c-warn: 245 184 61;
+  --shadow-pop: 0 14px 44px rgb(0 0 0 / 0.55), 0 2px 10px rgb(0 0 0 / 0.35);
+  --shadow-card: 0 8px 26px rgb(0 0 0 / 0.4);
+  --scroll-thumb: rgb(255 255 255 / 0.17);
+  --scroll-thumb-hover: rgb(255 255 255 / 0.32);
+}
+
+[data-theme='dannify-sky'] {
+  color-scheme: light;
+  --c-app: 226 233 242;
+  --c-panel: 250 252 255;
+  --c-raised: 238 243 250;
+  --c-elev: 255 255 255;
+  --c-fg: 16 24 40;
+  --c-tint: 10 30 60;
+  --c-accent: 29 100 214;
+  --c-accent-hover: 22 84 184;
+  --c-accent-fg: 255 255 255;
+  --c-danger: 220 76 76;
+  --c-warn: 200 138 18;
+  --shadow-pop: 0 14px 44px rgb(15 20 30 / 0.16), 0 2px 8px rgb(15 20 30 / 0.08);
+  --shadow-card: 0 8px 26px rgb(15 20 30 / 0.12);
+  --scroll-thumb: rgb(0 0 0 / 0.2);
+  --scroll-thumb-hover: rgb(0 0 0 / 0.36);
+}
+
+:root {
+  --titlebar-h: 44px;
+  --player-h: 84px;
+  --sidebar-w: 248px;
+  --rail-w: 72px;
+  --gap: 8px;
+  --radius-panel: 10px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* How faint secondary text is drawn, by the strength it was designed at.
+     Nothing that is read goes below the faintest grey that still reads at
+     4.5:1 on the surfaces it sits on: 0.52 on a dark palette (a sheet's the
+     hardest), and on a light one 0.65 (Sand's window background). The two
+     lowest are for what is only there to be seen, a cover's stand-in.
+     Written as rgb(var(--c-fg) / var(--fg-45)) where it was / 0.45. */
+  --fg-30: 0.3;
+  --fg-35: 0.35;
+  --fg-40: 0.52;
+  --fg-45: 0.52;
+  --fg-50: 0.52;
+  --fg-55: 0.55;
+  --fg-58: 0.58;
+  --fg-60: 0.6;
+  --fg-62: 0.62;
+}
+
+[data-mode='light'] {
+  --fg-30: 0.65;
+  --fg-35: 0.65;
+  --fg-40: 0.65;
+  --fg-45: 0.65;
+  --fg-50: 0.65;
+  --fg-55: 0.65;
+  --fg-58: 0.65;
+  --fg-60: 0.65;
+  --fg-62: 0.65;
+}
+
+/* The same floor for the few utility classes that set faint text. */
+[data-mode='dark'] .text-fg\/45,
+[data-mode='dark'] .text-fg\/50,
+[data-mode='dark'] .eyebrow,
+[data-mode='dark'] .field::placeholder {
+  color: rgb(var(--c-fg) / 0.56);
+}
+[data-mode='light'] .text-fg\/45,
+[data-mode='light'] .text-fg\/50,
+[data-mode='light'] .text-fg\/55,
+[data-mode='light'] .text-fg\/60,
+[data-mode='light'] .eyebrow,
+[data-mode='light'] .kbd,
+[data-mode='light'] .pill-muted,
+[data-mode='light'] .field::placeholder {
+  color: rgb(var(--c-fg) / 0.65);
+}
+
+/* A control whose edge is all that shows where it is needs 3:1 against the
+   surface. On dark palettes the faint edges get that from the fill; on a
+   light one they need the darker line. */
+/* Accent words on an accent tint ("On screen now", the accent pills): the
+   tint lifts the background just enough to sink them below 4.5:1 on a light
+   palette, so the words are drawn a shade deeper there. */
+/* Counts and separators faded with opacity-60 beside text that is already
+   muted: on a light palette that compounds below 4.5:1. */
+[data-mode='light'] .opacity-60 {
+  opacity: 0.85;
+}
+
+[data-mode='light'] .pill-accent,
+[data-mode='light'] .settings .palette-side-now {
+  color: color-mix(in srgb, rgb(var(--c-accent)) 78%, black);
+}
+
+[data-mode='light'] .field:not(:focus):not(:hover) {
+  border-color: rgb(var(--c-tint) / 0.42);
+}
+[data-mode='light'] .field:hover:not(:focus) {
+  border-color: rgb(var(--c-tint) / 0.55);
+}
+[data-mode='light'] .check:not(:checked):not(:indeterminate),
+[data-mode='light'] .switch:not(:checked) {
+  border-color: rgb(var(--c-tint) / 0.48);
+}
+
+/* ==========================================================================
+   Base: a fixed desktop surface: the page itself never scrolls, only the
+   panes inside the shell do.
+   ========================================================================== */
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+
+  html {
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: rgb(var(--c-app));
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: rgb(var(--c-app));
+    color: rgb(var(--c-fg));
+    font-family: var(--font-body, theme('fontFamily.sans'));
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: var(--font-tracking, 0em);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'tnum' 0;
+    /* Proportional figures read better in prose, but anything that is a
+       time or a count sits in a column and has to line up. */
+  }
+
+  .stile-time,
+  .pb-time,
+  .tt-row td:last-child,
+  .dur,
+  [data-time],
+  time {
+    font-variant-numeric: tabular-nums;
+    /* Native apps don't let you drag-select the chrome. */
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: default;
+  }
+
+  /* The Android app: a tap is a tap, with no grey flash, and a finger held
+     on a song opens its menu instead of selecting the words under it. Text
+     boxes and anything .selectable still select (below). */
+  html.is-android {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable='true'],
+  .selectable {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    cursor: default;
+  }
+
+  button,
+  label,
+  select,
+  summary,
+  [role='button'] {
+    cursor: default;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-accent));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(var(--c-accent) / 0.35);
+  }
+
+  /* Scrollbars: thin pills that only appear while the pane is hovered. Not on
+     a screen that is only touched: there, styling the bar at all made it a
+     desktop one, and it took a 12px strip down the right of every page. The
+     system's own floats over the page and takes nothing. */
+  @media not ((hover: none) and (pointer: coarse)) {
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      min-height: 44px;
+      border: 3px solid transparent;
+      border-radius: 999px;
+      background-clip: padding-box;
+      background-color: transparent;
+    }
+    *:hover::-webkit-scrollbar-thumb {
+      background-color: var(--scroll-thumb);
+    }
+    ::-webkit-scrollbar-thumb:hover,
+    ::-webkit-scrollbar-thumb:active {
+      background-color: var(--scroll-thumb-hover) !important;
+    }
+  }
+
+  /* The collections the app keeps (your songs, liked songs, artists,
+     downloads): one colour each, the same in the side bar and on the page. */
+  .tile-songs {
+    --band: rgb(var(--c-accent) / 0.22);
+    background: linear-gradient(135deg, rgb(var(--c-accent)), rgb(var(--c-accent) / 0.45));
+  }
+  .tile-liked {
+    --band: rgb(90 60 210 / 0.32);
+    background: linear-gradient(135deg, #4a2fbd, #8fb6e6);
+  }
+  .tile-artists {
+    --band: rgb(200 105 55 / 0.28);
+    background: linear-gradient(135deg, #b5523b, #e8a33d);
+  }
+  .tile-downloads {
+    --band: rgb(40 130 150 / 0.3);
+    background: linear-gradient(135deg, #1e6f86, #46b5a6);
+  }
+  .tile-albums {
+    --band: rgb(170 120 40 / 0.3);
+    background: linear-gradient(135deg, #8a5a1c, #d9a441);
+  }
+  .tile-stats {
+    --band: rgb(150 70 190 / 0.3);
+    background: linear-gradient(135deg, #7a3fc4, #e0619d);
+  }
+  .tile-history {
+    --band: rgb(50 100 190 / 0.3);
+    background: linear-gradient(135deg, #2f5fb5, #5bb3d9);
+  }
+
+  /* Appearance changes (model/smoothChange.js): a palette or typeface
+     cross-fades in; a new interface size dips out and back. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.32s;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  #app {
+    transition: opacity 0.16s ease;
+  }
+  html.is-resizing #app {
+    opacity: 0;
+    transition-duration: 0.11s;
+  }
+
+  /* Overlay scrollbars (model/overlayScroll.js): the pane's own bar is
+     hidden, and a thin one floats over the content instead. */
+  .os-host {
+    scrollbar-width: none;
+  }
+  .os-host::-webkit-scrollbar {
+    display: none;
+  }
+  .os-bar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    height: 0;
+    pointer-events: none;
+  }
+  .os-bar.is-off {
+    display: none;
+  }
+  .os-track {
+    position: absolute;
+    top: 3px;
+    right: 2px;
+    width: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .os-bar.is-on .os-track,
+  .os-bar.is-drag .os-track {
+    opacity: 1;
+    transition-duration: 0.12s;
+  }
+  .os-thumb {
+    position: absolute;
+    top: 0;
+    right: 1px;
+    width: 5px;
+    border-radius: 999px;
+    background: var(--scroll-thumb);
+    transition:
+      width 0.12s ease,
+      background-color 0.12s ease;
+    will-change: transform;
+  }
+  /* Bigger to grab than it looks. */
+  .os-thumb::before {
+    content: '';
+    position: absolute;
+    inset: -4px -2px -4px -8px;
+  }
+  .os-bar.is-on .os-thumb,
+  .os-bar.is-drag .os-thumb {
+    pointer-events: auto;
+  }
+  .os-bar.is-near .os-thumb,
+  .os-bar.is-drag .os-thumb {
+    width: 8px;
+    background: var(--scroll-thumb-hover);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display, theme('fontFamily.display'));
+    /* Headings carry a little more of the tracking than body text: at 24px
+       and up the default spacing reads loose. */
+    letter-spacing: calc(var(--font-tracking, 0em) + -0.012em);
+  }
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+@layer components {
+  /* ----- Buttons -------------------------------------------------------- */
+  .btn-base {
+    @apply inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 text-[13px] font-semibold transition-[background-color,color,border-color,opacity,transform] duration-100 disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn {
+    @apply btn-base border border-tint/10 bg-tint/[0.06] text-fg hover:bg-tint/10 active:bg-tint/[0.08];
+  }
+  .btn-accent {
+    @apply btn-base bg-accent text-accent-fg hover:brightness-110 active:brightness-95;
+  }
+  .btn-ghost {
+    @apply btn-base text-fg/75 hover:bg-tint/[0.07] hover:text-fg;
+  }
+  .btn-danger {
+    /* Dark words, as on the accent's button: white on this red is 2.9:1. */
+    @apply btn-base bg-danger text-[#1c0606] hover:brightness-110 active:brightness-95;
+  }
+  .btn-lg {
+    @apply h-10 px-4 text-sm;
+  }
+  .btn-pill {
+    @apply rounded-full;
+  }
+
+  .icon-btn {
+    @apply inline-grid h-8 w-8 shrink-0 place-items-center rounded-md text-fg/70 transition-colors duration-100 hover:bg-tint/[0.08] hover:text-fg active:bg-tint/[0.12] disabled:pointer-events-none disabled:opacity-35;
+  }
+  .icon-btn.is-round {
+    @apply rounded-full;
+  }
+  .icon-btn.is-active {
+    @apply text-accent;
+  }
+  .icon-btn.is-active-dot {
+    @apply relative text-accent;
+  }
+  .icon-btn.is-active-dot::after {
+    content: '';
+    @apply absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-accent;
+  }
+
+  /* The big round "play" button used in view headers. */
+  .play-fab {
+    @apply inline-grid h-12 w-12 shrink-0 place-items-center rounded-full bg-accent text-accent-fg shadow-card transition-transform duration-100 hover:scale-105 active:scale-95 disabled:opacity-40;
+  }
+  /* A phone, as Spotify has it: what the page offers on the left, and
+     shuffle and a larger play at the right, under the thumb. */
+  html.is-compact .hero-actions > .act-shuffle {
+    order: 8;
+    margin-left: auto;
+  }
+  html.is-compact .hero-actions > .act-play {
+    order: 9;
+    width: 54px;
+    height: 54px;
+  }
+
+  /* ----- Form controls -------------------------------------------------- */
+  .field {
+    @apply h-8 w-full rounded-md border border-tint/10 bg-tint/[0.05] px-3 text-[13px] text-fg outline-none transition-colors placeholder:text-fg/40 hover:border-tint/20 focus:border-accent/70 focus:bg-tint/[0.03];
+  }
+  .field-select {
+    @apply field appearance-none pr-8;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%23888' d='M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.6rem center;
+    background-size: 12px;
+  }
+  .field-select option {
+    background: rgb(var(--c-elev));
+    color: rgb(var(--c-fg));
+  }
+
+  .check {
+    @apply relative inline-grid h-4 w-4 shrink-0 appearance-none place-items-center rounded border border-tint/30 bg-transparent transition-colors checked:border-accent checked:bg-accent hover:border-tint/50;
+  }
+  .check:checked::after {
+    content: '';
+    @apply h-2 w-1 -translate-y-px rotate-45 border-b-2 border-r-2 border-accent-fg;
+  }
+  .check:indeterminate {
+    @apply border-accent bg-accent;
+  }
+  .check:indeterminate::after {
+    content: '';
+    @apply h-0.5 w-2 rounded bg-accent-fg;
+  }
+
+  /* Fluent-style toggle switch: <input type="checkbox" class="switch"> */
+  .switch {
+    @apply relative h-5 w-10 shrink-0 appearance-none rounded-full border border-tint/40 bg-transparent transition-colors duration-150 checked:border-accent checked:bg-accent disabled:opacity-40;
+  }
+  .switch::after {
+    content: '';
+    @apply absolute left-[3px] top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-fg/70 transition-all duration-150;
+  }
+  .switch:checked::after {
+    @apply left-[23px] bg-accent-fg;
+  }
+  .switch:not(:disabled):hover::after {
+    @apply h-3.5 w-3.5;
+  }
+
+  /* Segmented control: <div class="seg"><button class="seg-item is-active"> */
+  /* Never wider than where it is: with the side panel open, four choices
+     ran past the edge of their card. They go onto a second line instead. */
+  .seg {
+    @apply inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-lg bg-tint/[0.06] p-0.5;
+  }
+  .seg-item {
+    @apply inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-[13px] font-medium text-fg/65 transition-colors hover:text-fg;
+  }
+  .seg-item.is-active {
+    @apply bg-panel text-fg shadow-sm;
+  }
+  [data-theme='dannify-dark'] .seg-item.is-active {
+    @apply bg-tint/[0.14];
+  }
+
+  /* Filter chips (Spotify-like). */
+  .chip {
+    @apply inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full bg-tint/[0.07] px-3.5 text-[13px] font-medium text-fg/85 transition-colors hover:bg-tint/[0.12];
+  }
+  .chip.is-active {
+    @apply bg-fg text-panel hover:bg-fg/90;
+  }
+
+  /* ----- Text helpers --------------------------------------------------- */
+  .link {
+    cursor: pointer;
+    @apply hover:text-fg hover:underline;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-fg/50;
+  }
+  .kbd {
+    @apply inline-flex h-5 min-w-[20px] items-center justify-center rounded border border-tint/15 bg-tint/[0.06] px-1.5 font-sans text-[11px] font-medium text-fg/60;
+  }
+  .badge {
+    @apply inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-accent-fg;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold;
+  }
+  .pill-accent {
+    @apply pill bg-accent/15 text-accent;
+  }
+  .pill-muted {
+    @apply pill bg-tint/[0.08] text-fg/60;
+  }
+  .pill-danger {
+    @apply pill bg-danger/15 text-danger;
+  }
+  .explicit {
+    @apply inline-grid h-4 w-4 shrink-0 place-items-center rounded-[3px] bg-fg/60 text-[9px] font-bold leading-none text-panel;
+  }
+
+  /* ----- Surfaces ------------------------------------------------------- */
+  .card {
+    @apply rounded-lg border border-tint/[0.06] bg-raised;
+  }
+  .menu-surface {
+    @apply rounded-lg border border-tint/10 bg-elev shadow-pop;
+  }
+  [data-mode='light'] .menu-surface {
+    @apply border-tint/[0.12];
+  }
+
+  /* Fades up rather than slamming in at full strength, so the swap to real
+     content reads as a dissolve instead of a flicker. */
+  /* A light that sweeps across, rather than the whole block blinking. Drawn
+     by moving a layer (transform), so a page of placeholders costs the GPU a
+     slide, not a repaint of every one of them sixty times a second. */
+  .skeleton {
+    @apply block rounded-md bg-tint/[0.07];
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    animation: skeleton-in 0.22s var(--ease-out) both;
+  }
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgb(var(--c-tint) / 0.075) 50%,
+      transparent 80%
+    );
+    transform: translateX(-100%);
+    animation: skeleton-sweep 1.6s cubic-bezier(0.45, 0, 0.55, 1) 0.3s infinite;
+    will-change: transform;
+  }
+
+  .spinner {
+    @apply inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent align-middle;
+  }
+
+  .progress-track {
+    @apply relative h-1 w-full overflow-hidden rounded-full bg-tint/10;
+  }
+  .progress-fill {
+    @apply absolute inset-y-0 left-0 rounded-full bg-accent transition-[width] duration-300;
+  }
+  /* No byte count yet: sweep instead of sitting at zero. */
+  .progress-track.is-indeterminate .progress-fill {
+    width: 38%;
+    transition: none;
+    animation: progress-sweep 1.15s var(--ease-out) infinite;
+  }
+
+  /* Animated "now playing" bars. */
+  .equalizer {
+    @apply inline-flex h-3.5 items-end gap-[2px];
+  }
+  .equalizer span {
+    @apply block h-full w-[3px] origin-bottom rounded-sm bg-accent;
+    animation: eq 0.9s ease-in-out infinite;
+  }
+  .equalizer span:nth-child(2) {
+    animation-duration: 0.75s;
+    animation-delay: -0.3s;
+  }
+  .equalizer span:nth-child(3) {
+    animation-duration: 1.05s;
+    animation-delay: -0.55s;
+  }
+  .equalizer.is-paused span {
+    animation-play-state: paused;
+  }
+
+  /* Standard content padding inside the main pane. */
+  .view-pad {
+    @apply px-6 lg:px-8;
+  }
+  html.is-compact .view-pad {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  /* A phone: a row of choices stays a row and slides, rather than breaking
+     its last choices onto a second line. */
+  html.is-compact .seg {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  html.is-compact .seg::-webkit-scrollbar {
+    display: none;
+  }
+  html.is-compact .seg-item {
+    flex: none;
+  }
+}
+
+/* ==========================================================================
+   Motion
+   Desktop apps answer the mouse instantly. Every control dips a hair when
+   pressed and springs back: small enough to feel mechanical rather than
+   bouncy, and cheap enough (transform only) to stay at 60fps.
+   ========================================================================== */
+@layer components {
+  .btn-base,
+  .icon-btn,
+  .chip,
+  .seg-item,
+  .press {
+    transition-property: background-color, color, border-color, opacity, filter, transform;
+    transition-duration: 110ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .btn-base:active:not(:disabled),
+  .icon-btn:active:not(:disabled),
+  .chip:active,
+  .seg-item:active,
+  .press:active:not(:disabled) {
+    transform: scale(0.94);
+    transition-duration: 40ms;
+  }
+  /* Elements that already own their transform keep it; only the scale dips. */
+  .play-fab:active:not(:disabled) {
+    transform: scale(0.93);
+  }
+
+  /* Views and shelves ease in rather than snapping into place. */
+  .rise-in {
+    animation: rise-in 0.28s var(--ease-out) both;
+  }
+  /* Second and third bands follow the first, so a page of results reads as
+     one movement instead of everything landing at once. */
+  .rise-delay-1 {
+    animation-delay: 0.06s;
+  }
+  .rise-delay-2 {
+    animation-delay: 0.12s;
+  }
+}
+
+/* A loading row shaped like a real one: cover, title, subtitle. Bare bars
+   read as a broken page; this reads as a page that is filling in. */
+.row-ghost {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  height: 60px;
+}
+.row-ghost-cover {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  flex: none;
+}
+.row-ghost-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+}
+/* Rows fade in one after another rather than all at once, so a list that is
+   still loading looks alive instead of frozen. */
+.row-ghost:nth-child(2) { animation-delay: 0.05s; }
+.row-ghost:nth-child(3) { animation-delay: 0.1s; }
+.row-ghost:nth-child(4) { animation-delay: 0.15s; }
+.row-ghost:nth-child(5) { animation-delay: 0.2s; }
+.row-ghost:nth-child(n + 6) { animation-delay: 0.25s; }
+
+@keyframes skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@keyframes skeleton-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Router view transition, driven by App.vue's <transition name="view">. */
+.view-enter-active {
+  transition:
+    opacity 0.18s ease,
+    transform 0.26s var(--ease-out);
+}
+.view-leave-active {
+  transition: opacity 0.1s ease;
+}
+.view-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.view-leave-to {
+  opacity: 0;
+}
+/* A phone, OpenTune's way: a page opened slides in from the right over the
+   one it came from, which steps back a little as it goes; going back, the
+   page underneath comes forward from the left. A place switched to on the
+   bottom bar only fades. */
+html.is-compact[data-nav='forward'] .view-enter-from {
+  opacity: 1;
+  transform: translateX(100%);
+}
+html.is-compact[data-nav='forward'] .view-enter-active {
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+html.is-compact[data-nav='forward'] .view-leave-to {
+  transform: translateX(-25%);
+}
+html.is-compact[data-nav='forward'] .view-leave-active,
+html.is-compact[data-nav='back'] .view-leave-active {
+  transition:
+    opacity 0.1s ease,
+    transform 0.1s ease;
+}
+html.is-compact[data-nav='back'] .view-enter-from {
+  opacity: 0;
+  transform: translateX(-25%);
+}
+html.is-compact[data-nav='back'] .view-enter-active {
+  transition:
+    opacity 0.24s ease,
+    transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+html.is-compact[data-nav='back'] .view-leave-to {
+  transform: translateX(25%);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.is-compact .view-enter-from,
+  html.is-compact .view-leave-to {
+    transform: none !important;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .font-tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .drag-none {
+    -webkit-user-drag: none;
+  }
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 56px;
+  }
+}
+
+@keyframes progress-sweep {
+  0% {
+    left: -38%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Respect the system setting everywhere, not just where someone remembered
+   to add it. Motion is decoration here; nothing depends on it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Into Now Playing and out (smoothChange.travel): the cover travels from the
+   player bar to the page and back, springing a little, while the rest of the
+   screen cross-fades under it. */
+::view-transition-group(np-cover) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1.05);
+}
+::view-transition-old(np-cover),
+::view-transition-new(np-cover) {
+  /* The two covers are the same picture: stretched to the box as it grows. */
+  height: 100%;
+  object-fit: cover;
+}
+/* On a phone the whole player grows out of the mini player as one card, and
+   shrinks back into it: the card's box moves from the one to the other with
+   its corners straightening, the mini player fading out over it as the
+   player fades in (OpenTune's way). */
+::view-transition-group(np-card) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+::view-transition-image-pair(np-card) {
+  overflow: hidden;
+  border-radius: 22px;
+  animation: np-card-corners 0.5s cubic-bezier(0.3, 0.1, 0.2, 1) both;
+}
+::view-transition-old(np-card),
+::view-transition-new(np-card) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  animation-duration: 0.32s;
+}
+@keyframes np-card-corners {
+  to {
+    border-radius: 0;
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.26s;
+}
+
+/* A fade for small inline bits that come and go, like the search indicator. */
+.soft-enter-active,
+.soft-leave-active {
+  transition: opacity 0.18s ease;
+}
+.soft-enter-from,
+.soft-leave-to {
+  opacity: 0;
+}
+
+/* While Dannify is not the window in front, what only decorates (a special
+   day's weather, the story's moving light) holds still: model/power.js. */
+html[data-away] .decor,
+html[data-away] .decor * {
+  animation-play-state: paused !important;
+}
+
+/* The dots between a page's facts: quieter than the facts, still to be seen. */
+.hero-meta .opacity-50 {
+  opacity: 0.7;
+}
+
+/* Keyboard hints are for keyboards. On a screen that is only touched (a
+   phone, in the Android app or a browser) there is no Ctrl+K or Space to
+   press, so the hints go, and so does anything only about keys
+   (.keyboard-only); a Chromebook with its keyboard keeps them. */
+@media (hover: none) and (pointer: coarse) {
+  kbd,
+  .keyboard-only,
+  .sbx-hint,
+  .keys,
+  .cp-keys,
+  .cp-foot {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Touch screens
+   A finger has no hover, a bigger tip than a pointer, and no right button.
+   What waited for a hover is shown, or out of the way if it only ever made
+   sense under a pointer (a play button over every card: a tap on the card
+   opens it, a long press brings its menu). Targets are a finger's size, and
+   a field's words 16 px: smaller, and iOS zooms the page in on it.
+   ========================================================================== */
+@media (hover: none) and (pointer: coarse) {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    /* No double-tap zoom: a second tap is a second tap. */
+    touch-action: manipulation;
+  }
+  body {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  input,
+  textarea,
+  select,
+  [contenteditable='true'] {
+    font-size: 16px !important;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .btn-base {
+    min-height: 44px;
+  }
+  .chip {
+    min-height: 36px;
+  }
+  .seg-item {
+    min-height: 44px;
+  }
+  /* The small ones keep their look; the finger gets more room around them. */
+  .check,
+  .switch {
+    position: relative;
+  }
+  .check::before,
+  .switch::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+  }
+  .chip,
+  .seg-item,
+  .link {
+    position: relative;
+  }
+  .chip::before {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+  }
+  .link::before {
+    content: '';
+    position: absolute;
+    inset: -12px -6px;
+  }
+  /* Words that are pressed: as small as they look, with a finger's height
+     around them. */
+  .shelf-more,
+  .lately-more,
+  .more-link,
+  .more-btn,
+  .show-all,
+  .bio-more {
+    position: relative;
+    z-index: 1;
+  }
+  .shelf-more::before,
+  .lately-more::before,
+  .more-link::before,
+  .more-btn::before,
+  .show-all::before,
+  .bio-more::before {
+    content: '';
+    position: absolute;
+    inset: -13px -6px;
+  }
+  .btn-ghost {
+    min-width: 44px;
+  }
+  /* A list's filter is a field like any other. */
+  .filter .field {
+    height: 44px;
+  }
+  /* Shown rather than waiting for a hover. */
+  .tt-hover {
+    opacity: 1 !important;
+  }
+  .sbx-remove {
+    opacity: 1 !important;
+  }
+  /* Only ever for a pointer: on a finger they were invisible buttons that a
+     tap on the card or the row landed on by surprise. */
+  .mcard-play,
+  .top-play,
+  .stile:not(.is-current) .stile-play {
+    display: none !important;
+  }
+  /* Pressed, a row or a card says so (there is no hover to have said it). */
+  .tt-row:active,
+  .mcard:active,
+  .sb-row:active,
+  .ql-item:active {
+    background: rgb(var(--c-tint) / 0.08);
+  }
+}
+
+
+/* --- A television ----------------------------------------------------------------
+   Moved through with a remote and seen from across the room: whatever has the
+   focus is ringed in the accent, always, and a card is lifted (a remote has no
+   pointer to hover with, so what a pointer's hover shows is shown on focus). */
+html.is-tv :focus {
+  outline: 3px solid rgb(var(--c-accent)) !important;
+  outline-offset: 2px !important;
+}
+html.is-tv input:focus,
+html.is-tv textarea:focus {
+  outline-offset: 0 !important;
+}
+html.is-tv .mcard {
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+html.is-tv .mcard:focus {
+  transform: scale(1.05);
+  background: rgb(var(--c-tint) / 0.08);
+  /* Inside the card: a row of cards cuts off what is drawn outside it. */
+  outline: none !important;
+  box-shadow: inset 0 0 0 3px rgb(var(--c-accent));
+}
+/* A menu: its item has the ring, not the whole menu. */
+html.is-tv .cm:focus {
+  outline: none !important;
+}
+html.is-tv .cm-item.is-active {
+  box-shadow: inset 0 0 0 3px rgb(var(--c-accent));
+}
+/* A list of songs: its row has the focus's ring, not the whole list. */
+html.is-tv .tt:focus {
+  outline: none !important;
+}
+html.is-tv .tt:focus .tt-row.is-cursor {
+  box-shadow: inset 0 0 0 3px rgb(var(--c-accent));
+}
+html.is-tv .mcard:focus .mcard-play {
+  opacity: 1;
+  transform: none;
+}
+html.is-tv .tt-row:focus-within,
+html.is-tv .tt-row.is-cursor {
+  background: rgb(var(--c-tint) / 0.1);
+}
+
+/* A device with little memory: no blur, and nothing moving by itself. */
+html[data-ram='low'] *,
+html[data-ram='low'] *::before,
+html[data-ram='low'] *::after {
+  backdrop-filter: none !important;
+  animation-duration: 0.001s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001s !important;
+}
+html.is-tv .sbx-hint {
+  display: none;
+}
+
+/* Glass off (model/theme.js), or a phone with little memory: the bars and
+   panes are solid instead of frosted, so nothing shows through unblurred. */
+html[data-glass='off'] *,
+html[data-glass='off'] *::before,
+html[data-glass='off'] *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-glass='off'] .pnav-bar,
+html[data-glass='off'] .pnav-search:not(.is-on),
+html[data-ram='low'] .pnav-bar,
+html[data-ram='low'] .pnav-search:not(.is-on) {
+  background: rgb(var(--c-raised));
+}
+html[data-glass='off'] .mini,
+html[data-ram='low'] .mini {
+  background: color-mix(in srgb, rgb(var(--mini-tone)) 38%, rgb(var(--c-raised)));
+}
+html[data-glass='off'] .mini.is-tinted,
+html[data-ram='low'] .mini.is-tinted {
+  background: rgb(var(--mini-tone));
+}
+html[data-glass='off'] .cm.cm-sheet,
+html[data-ram='low'] .cm.cm-sheet {
+  background: rgb(var(--c-raised));
+}
+

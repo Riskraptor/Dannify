@@ -1,0 +1,7 @@
+# What the control site runs on (Python 3.12). Exact versions only.
+starlette==1.8.0
+uvicorn==0.54.0
+cryptography==50.0.2
+# The time zones, wherever the system has none of its own.
+tzdata==2026.5
+websockets==16.0

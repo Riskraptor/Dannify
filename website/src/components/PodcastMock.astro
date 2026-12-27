@@ -1,0 +1,27 @@
+---
+// Podcasts, drawn: shows followed, each episode carrying on where it stopped.
+import Icon from './Icon.astro';
+import { fmt, words, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const n = words(Astro.props.lang).news;
+const eps = [
+  { show: 'Story Hour', ep: 41, left: 23, done: 62, hue: '#f0835a, #c73e6b' },
+  { show: 'Daily Brief', ep: 208, left: 9, done: 40, hue: '#4fb7f0, #3b5bdb' },
+  { show: 'Studio Talks', ep: 12, left: 0, done: 0, hue: '#2ee27a, #12a39a' },
+];
+---
+<div class="pod-mock" aria-hidden="true">
+  {eps.map((e) => (
+    <div class="pod-row">
+      <span class="pod-art" style={`background:linear-gradient(135deg, ${e.hue})`}><Icon name="mic" size={20} /></span>
+      <span class="pod-text">
+        <b>{fmt(n.podEp, { n: e.ep })}</b>
+        <small>{e.show}</small>
+        {e.done > 0
+          ? <span class="pod-prog"><span class="pod-track"><i style={`width:${e.done}%`}></i></span><small>{fmt(n.podLeft, { n: e.left })}</small></span>
+          : <span class="pod-new">{n.podNew}</span>}
+      </span>
+      <span class="pod-play"><svg viewBox="0 0 24 24"><path d="M8 5.8v12.4a.9.9 0 0 0 1.4.8l9.4-6.2a.9.9 0 0 0 0-1.6L9.4 5A.9.9 0 0 0 8 5.8z" fill="currentColor" /></svg></span>
+    </div>
+  ))}
+</div>

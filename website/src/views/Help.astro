@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { href, words, type Lang } from '../i18n';
+import { ISSUES } from '../lib/release';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const w = words(lang);
+const h = w.help;
+const at = (to: string) => href(lang, to);
+---
+<Base lang={lang} path="/help/" title={w.meta.help} description={w.meta.helpDesc}>
+  <div class="glow-bg">
+    <section class="wrap page-hero">
+      <p class="eyebrow"><Icon name="help" size={16} />{w.nav.help}</p>
+      <h1>{h.title}</h1>
+      <p class="lead">{h.lead}</p>
+    </section>
+  </div>
+  <section class="wrap section-tight help-layout">
+    <nav class="help-toc" aria-label={h.title}>
+      <ul>
+        {h.groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}
+        <li><a href="#report">{h.reportTitle}</a></li>
+      </ul>
+    </nav>
+    <div>
+      {h.groups.map((g) => (
+        <section class="faq-group" id={g.id} aria-labelledby={`${g.id}-t`}>
+          <h2 id={`${g.id}-t`}>{g.title}</h2>
+          <div class="faq">
+            {g.qs.map(([q, a]) => (
+              <details><summary>{q}<Icon name="chevron" size={20} /></summary><div set:html={a} /></details>
+            ))}
+          </div>
+        </section>
+      ))}
+      <section class="faq-group card" id="report" style="padding:26px" aria-labelledby="report-t">
+        <h2 id="report-t" style="display:flex;gap:10px;align-items:center"><Icon name="bug" />{h.reportTitle}</h2>
+        <p style="color:var(--text-2);margin-bottom:18px">{h.reportText}</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-primary" href={ISSUES} rel="noopener">{h.reportCta}<Icon name="external" size={18} /></a>
+          <a class="btn btn-ghost" href={at('/status/')}><Icon name="pulse" size={18} />{w.nav.helpStatus}</a>
+        </div>
+      </section>
+    </div>
+  </section>
+</Base>
