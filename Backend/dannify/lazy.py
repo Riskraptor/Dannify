@@ -37,6 +37,12 @@ class LazyModule:
                     object.__setattr__(self, '_lazy_module', module)
         return module
 
+    @property
+    def __dict__(self) -> dict[str, Any]:
+        # The real module's own names: pytest's monkeypatch looks here for
+        # what to put back, and would delete a name it did not find.
+        return vars(self._lazy_load())
+
     def __getattr__(self, attr: str) -> Any:
         return getattr(self._lazy_load(), attr)
 

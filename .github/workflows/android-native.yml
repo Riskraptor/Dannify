@@ -72,11 +72,14 @@ jobs:
           # Laid out for 16 KB pages: Rust links through the NDK's clang,
           # which left it at 4 KB. And pydantic-core's own lints are its own
           # to fix, as cargo treats any library's.
-          CIBW_ENVIRONMENT: RUSTFLAGS="--cap-lints=allow -C link-arg=-Wl,-z,max-page-size=16384"
+          # maturin 1.17 takes the build's Python for the PC's own and stops.
+          CIBW_ENVIRONMENT: RUSTFLAGS="--cap-lints=allow -C link-arg=-Wl,-z,max-page-size=16384" PIP_CONSTRAINT="${{ github.workspace }}/maturin.txt"
           # Its tests need pydantic itself and an emulator; the app's own tests
           # on a phone are what count.
           CIBW_TEST_SKIP: '*'
-        run: pipx run cibuildwheel==4.3.4 src --output-dir native/wheels
+        run: |
+          echo 'maturin==1.16.0' > maturin.txt
+          pipx run cibuildwheel==4.3.4 src --output-dir native/wheels
       - name: Check
         run: |
           ls -la native/wheels
