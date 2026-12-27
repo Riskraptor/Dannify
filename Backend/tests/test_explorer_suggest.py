@@ -13,6 +13,16 @@ from dannify import explorer
 from dannify.routes import explore as explore_routes
 
 
+@pytest.fixture(autouse=True)
+def _no_search_left_running():
+    # A search still ending when its test does would answer the next test's
+    # same search.
+    yield
+    deadline = time.monotonic() + 6
+    while time.monotonic() < deadline and explorer._songs_running:
+        time.sleep(0.01)
+
+
 class _Fake:
     calls = 0
 
