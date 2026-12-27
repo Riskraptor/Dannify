@@ -140,7 +140,10 @@ val prepareDannify = tasks.register<Exec>("prepareDannify") {
     group = "dannify"
     description = "Packs the interface and places the programs the app carries."
     workingDir = rootDir
-    commandLine(hostPython, "tools/prepare.py")
+    // The 32-bit TVs' programs are only needed by a build that includes them.
+    val asked = gradle.startParameter.taskNames
+    val only64 = asked.isNotEmpty() && asked.all { it.contains("Arm64") || it.contains("X86_64") }
+    commandLine(listOf(hostPython, "tools/prepare.py") + if (only64) listOf("--64-bit") else emptyList())
     inputs.dir(rootDir.resolve("../frontend/dist"))
     inputs.dir(rootDir.resolve("native"))
     inputs.file(rootDir.resolve("tools/prepare.py"))

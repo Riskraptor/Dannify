@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 
 import pytest
 from fastapi import HTTPException
@@ -102,7 +103,10 @@ def test_covers_songs_and_deleting_refuse_a_name_from_elsewhere(tmp_path):
     old = api.state.download_dir
     api.state.download_dir = tmp_path
     try:
-        assert _ask(app, 'GET', '/cover', 'file=' + quote(r'\\evil.example\share\x.mp3'))[0] == 400
+        # Only Windows reads this as another computer's name; elsewhere it is
+        # a file's name like any other, and no such file is here.
+        elsewhere = 400 if os.name == 'nt' else 404
+        assert _ask(app, 'GET', '/cover', 'file=' + quote(r'\\evil.example\share\x.mp3'))[0] == elsewhere
         assert _ask(app, 'GET', '/cover', 'file=' + quote('../x.mp3'))[0] == 400
         assert _ask(app, 'GET', '/downloads/' + r'\\evil.example\share\x.mp3')[0] in (403, 404)
         assert _ask(app, 'GET', '/downloads/../x.mp3')[0] in (403, 404)

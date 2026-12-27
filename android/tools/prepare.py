@@ -1,6 +1,6 @@
 """What the Android build needs beside its code, made before every build.
 
-    python android/tools/prepare.py
+    python android/tools/prepare.py [--64-bit]
 
 * app/src/main/assets/dannify.res: the interface (frontend/dist) and the
   YouTube client identities, packed the way the desktop builds pack them
@@ -10,7 +10,8 @@
   tool (FFmpeg). Android runs programs only from an app's native library
   folder, so they are installed there as libraries. Both are built for
   Android by .github/workflows/android-native.yml, whose artifact goes in
-  android/native/ (see android/README.md).
+  android/native/ (see android/README.md). With --64-bit, a build that is not
+  for 32-bit TVs goes on without theirs (packaging/android/build-arm32.sh).
 
 Runs on any Python 3.10 or later. Writes nothing it does not own.
 """
@@ -25,6 +26,7 @@ ROOT = ANDROID.parent
 APP_MAIN = ANDROID / 'app' / 'src' / 'main'
 
 ABIS = ('arm64-v8a', 'armeabi-v7a', 'x86_64')
+ABI_32 = 'armeabi-v7a'
 PROGRAMS = ('libdnfjs.so', 'libdnfmedia.so')
 
 
@@ -48,8 +50,10 @@ def pack_interface() -> None:
     print(f'interface: {len(members)} files, {len(data) // 1024} KB')
 
 
-def copy_programs() -> None:
+def copy_programs(only_64_bit: bool) -> None:
     for abi in ABIS:
+        if only_64_bit and abi == ABI_32 and not (ANDROID / 'native' / abi).is_dir():
+            continue
         for name in PROGRAMS:
             made = ANDROID / 'native' / abi / name
             if not made.is_file():
@@ -68,4 +72,4 @@ def copy_programs() -> None:
 
 if __name__ == '__main__':
     pack_interface()
-    copy_programs()
+    copy_programs('--64-bit' in sys.argv[1:])
