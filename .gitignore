@@ -55,6 +55,9 @@ packaging/macos/out/
 # Release files downloaded from CI for a look.
 ci-artifacts/
 
+# The `live` branch, checked out beside the code (packaging/live_details.py).
+live-site/
+
 # Local working backups, not history.
 backups/
 

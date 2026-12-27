@@ -67,7 +67,7 @@ param(
     [string[]]$Mirrors = @('https://dannify.kavangi.co.ke/dl/{tag}/', 'https://dannify-app.vercel.app/dl/{tag}/'),
     # The live site's clone: the signed update manifest is served from there
     # too, so copies from 5.0 find the update with GitHub down.
-    [string]$LiveSite = (Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'dannify-live-site')
+    [string]$LiveSite = (Join-Path (Split-Path $PSScriptRoot -Parent) 'live-site')
 )
 
 $ErrorActionPreference = 'Stop'

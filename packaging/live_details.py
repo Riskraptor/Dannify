@@ -26,8 +26,8 @@ which).
         Change it. The version goes up by one, the file is signed with the
         release key (DANNIFY_RELEASE_KEY, or ~/.dannify/release-signing.key)
         and checked exactly as the app checks it, in the live site's clone
-        (public/live.json on the `live` branch of the private dannify-rooms
-        repository; DANNIFY_LIVE_SITE to point elsewhere), and copied to the
+        (public/live.json on this repository's `live` branch, in live-site;
+        DANNIFY_LIVE_SITE to point elsewhere), and copied to the
         public clone's config/ while that still has one. Then commit and push
         both: the live site rebuilds in about half a minute, and copies from
         4.18 on take it within a minute; older ones read the public copy.
@@ -120,10 +120,11 @@ sys.path.insert(0, str(ROOT / 'packaging'))
 import release_key  # noqa: E402
 from dannify import control, live, signing, updates  # noqa: E402
 
-# The live site's clone (the `live` branch of the private dannify-rooms
-# repository, served by the dannify-live static site): where the file lives.
+# The live site's folder (this repository's `live` branch, checked out with
+# `git worktree add live-site live`, served by the dannify-live static site):
+# where the file lives.
 # DANNIFY_LIVE_SITE to point elsewhere.
-SITE = Path(os.environ.get('DANNIFY_LIVE_SITE') or ROOT.parent / 'dannify-live-site')
+SITE = Path(os.environ.get('DANNIFY_LIVE_SITE') or ROOT / 'live-site')
 # The public repository, this one (DANNIFY_PUBLIC to point elsewhere): copies
 # from before 4.18 read its config/, so the file is copied there too while it
 # still has one.
